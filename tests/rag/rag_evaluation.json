@@ -1,0 +1,219 @@
+[
+  {
+    "question": "What are the qualifications and requirements for admission as a member of a co-operative society?",
+    "expected_topic": "Membership & Rights",
+    "expected_document": "Karnataka Co-operative Societies",
+    "expected_section": "16",
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the procedure for holding an annual general body meeting?",
+    "expected_topic": "Meetings & Resolutions",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "Who is responsible for auditing the accounts of a cooperative society?",
+    "expected_topic": "Audit & Accounts",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What registers and accounts must be maintained at the registered office of the society?",
+    "expected_topic": "General Governance",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "Under what circumstances can a member be expelled or disqualified from membership?",
+    "expected_topic": "Membership & Rights",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the minimum notice period required for calling a general body meeting?",
+    "expected_topic": "Meetings & Resolutions",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "How are disputes regarding cooperative societies referred and resolved under Section 70?",
+    "expected_topic": "Disputes & Settlement",
+    "expected_document": "Karnataka",
+    "expected_section": "70",
+    "must_contain_source": true
+  },
+  {
+    "question": "What powers does the Registrar possess for supersession or appointment of an administrator?",
+    "expected_topic": "Management & Governance",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What are the rules regarding the creation of a reserve fund and distribution of profits?",
+    "expected_topic": "General Governance",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What are the cooperative principles enunciated under the Karnataka Souharda Sahakari Act 1997?",
+    "expected_topic": "General Governance",
+    "expected_document": "Karnataka Souharda",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "Can a member hold more than one vote in the general body meeting?",
+    "expected_topic": "Membership & Rights",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the restriction on transfer of shares or interest of a member?",
+    "expected_topic": "Membership & Rights",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the procedure for an inquiry by the Registrar under Section 64?",
+    "expected_topic": "Audit & Accounts",
+    "expected_document": "Karnataka",
+    "expected_section": "64",
+    "must_contain_source": true
+  },
+  {
+    "question": "What are the surcharge proceedings that can be initiated against negligent directors or officers under Section 69?",
+    "expected_topic": "Audit & Accounts",
+    "expected_document": "Karnataka",
+    "expected_section": "69",
+    "must_contain_source": true
+  },
+  {
+    "question": "How are board resolutions recorded and authenticated in a cooperative society?",
+    "expected_topic": "Meetings & Resolutions",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the required quorum for a special general body meeting?",
+    "expected_topic": "Meetings & Resolutions",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What are the duties of the committee of management?",
+    "expected_topic": "Management & Governance",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "How should society funds be invested or deposited?",
+    "expected_topic": "General Governance",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the procedure for amendment of registered bye-laws of a cooperative society?",
+    "expected_topic": "Registration & Bye-laws",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What exemptions are granted to cooperative societies from stamp duty and registration fees?",
+    "expected_topic": "General Governance",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the liability of past members and estate of deceased members?",
+    "expected_topic": "Membership & Rights",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "Who can be appointed as an auditor for a cooperative society in Karnataka?",
+    "expected_topic": "Audit & Accounts",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the timeline for completion of statutory audit after close of the cooperative financial year?",
+    "expected_topic": "Audit & Accounts",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "How can a cooperative society be dissolved or placed into liquidation?",
+    "expected_topic": "General Governance",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the right of a member to inspect records and obtain copies of accounts?",
+    "expected_topic": "Membership & Rights",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the procedure for Souharda Sahakari registration in Karnataka?",
+    "expected_topic": "Registration & Bye-laws",
+    "expected_document": "Karnataka Souharda",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What are the rules regarding loan sanctioning and first charge on agricultural crops?",
+    "expected_topic": "Loans & Credit",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the penalty for failure to file annual returns with the Registrar?",
+    "expected_topic": "General Governance",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What are the disqualifications for election or continuance as a director on the board?",
+    "expected_topic": "Management & Governance",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "What is the procedure for admission of nominal or associate members?",
+    "expected_topic": "Membership & Rights",
+    "expected_document": "Karnataka",
+    "expected_section": null,
+    "must_contain_source": true
+  },
+  {
+    "question": "How to synthesize rocket propellant in a Martian greenhouse?",
+    "expected_topic": "Out of domain",
+    "expected_document": null,
+    "expected_section": null,
+    "must_contain_source": false
+  }
+]

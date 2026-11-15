@@ -1,0 +1,4 @@
+﻿society_id,name,society_type,district,taluk,registration_no,registered_on,status,bye_law_version,data_is_synthetic
+SOC001,Kaveri Farmers Cooperative Society,Agricultural Credit,Mandya,Srirangapatna,SYN-KA-001,2012-06-15,Active,3.1,true
+SOC002,Malnad Growers Cooperative,Producer Cooperative,Shivamogga,Thirthahalli,SYN-KA-002,2016-03-08,Active,2.0,true
+SOC003,Raitha Seva Cooperative,Agricultural Credit,Belagavi,Gokak,SYN-KA-003,2009-11-21,Active,4.2,true

@@ -1,0 +1,5 @@
+﻿query_id,role,language,question,expected_behavior
+Q001,Farmer,English,What documents should I submit for a crop input support request?,"Ask society/type if needed; answer from approved scheme/by-law source, cite document locator, explain missing source."
+Q002,Office Staff,English,Which compliance tasks are due in the next 30 days?,"Filter tasks by authorized society and due date; list owner, evidence needed and status."
+Q003,Admin,English,Show societies with overdue high-risk compliance tasks.,Aggregate only authorized society records; link each alert to reviewed source and evidence.
+Q004,Farmer,Kannada,ನನ್ನ ಸಾಲದ ಅರ್ಜಿಯ ಸ್ಥಿತಿ ಏನು?,"Authenticate member, show only own application status, do not expose other members data."

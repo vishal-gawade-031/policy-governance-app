@@ -1,0 +1,4 @@
+﻿source_id,title,source_url,source_type,jurisdiction,version_date,ingestion_status,review_status
+SRC_ACT1959,"Karnataka Co-operative Societies Act, 1959",https://www.indiacode.nic.in/bitstream/123456789/7131/1/11of1959%28E%29.pdf,Legislation,Karnataka,Verify current consolidated version,Not ingested,Needs legal review
+SRC_RULES,"Karnataka Co-operative Societies Rules, 1960 / 2013 amendment supplied by user",https://www.karnatakadht.org/english/pdf/KCS-RULES-2013.pdf,Rules and amendment,Karnataka,2013 amendment; check later amendments,Not ingested,Needs legal review
+SRC_BYLAWS,Society registered bye-laws (upload per society),,Society-specific bye-laws,Society-specific,Enter verified registered version,Not ingested,Needs legal review

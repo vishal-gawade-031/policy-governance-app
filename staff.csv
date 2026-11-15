@@ -1,0 +1,7 @@
+﻿staff_id,society_id,name,role,department,email,active,data_is_synthetic
+ST001,SOC001,Asha Hegde,Secretary,Administration,staff1@example.invalid,true,true
+ST002,SOC002,Kumar Naik,Accountant,Finance,staff2@example.invalid,true,true
+ST003,SOC003,Nirmala Reddy,Field Officer,Agriculture,staff3@example.invalid,true,true
+ST004,SOC001,Suresh Urs,Compliance Officer,Governance,staff4@example.invalid,true,true
+ST005,SOC002,Geetha Kumar,Data Entry Operator,Administration,staff5@example.invalid,true,true
+ST006,SOC003,Manjunath appa,Manager,Operations,staff6@example.invalid,true,true

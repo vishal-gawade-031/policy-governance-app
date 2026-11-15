@@ -1,0 +1,41 @@
+﻿loan_id,farmer_id,society_id,loan_type,principal_inr,sanction_date,due_date,status,decision_reason,data_is_synthetic
+LN0001,F0001,SOC001,Equipment,110000,2026-02-10,2026-02-10,Under Review,Synthetic demo reason; replace with approved policy,true
+LN0002,F0002,SOC002,Input,70000,2026-03-10,2026-03-10,Sanctioned,Synthetic demo reason; replace with approved policy,true
+LN0003,F0003,SOC003,Crop,125000,2026-04-10,2026-04-10,Repaid,Synthetic demo reason; replace with approved policy,true
+LN0004,F0004,SOC001,Equipment,200000,2026-01-10,2026-01-10,Overdue,Synthetic demo reason; replace with approved policy,true
+LN0005,F0005,SOC002,Input,15000,2026-02-10,2026-02-10,Applied,Synthetic demo reason; replace with approved policy,true
+LN0006,F0006,SOC003,Crop,245000,2026-03-10,2026-03-10,Under Review,Synthetic demo reason; replace with approved policy,true
+LN0007,F0007,SOC001,Equipment,190000,2026-04-10,2026-04-10,Sanctioned,Synthetic demo reason; replace with approved policy,true
+LN0008,F0008,SOC002,Input,190000,2026-01-10,2026-01-10,Repaid,Synthetic demo reason; replace with approved policy,true
+LN0009,F0009,SOC003,Crop,175000,2026-02-10,2026-02-10,Overdue,Synthetic demo reason; replace with approved policy,true
+LN0010,F0010,SOC001,Equipment,145000,2026-03-10,2026-03-10,Applied,Synthetic demo reason; replace with approved policy,true
+LN0011,F0011,SOC002,Input,25000,2026-04-10,2026-04-10,Under Review,Synthetic demo reason; replace with approved policy,true
+LN0012,F0012,SOC003,Crop,115000,2026-01-10,2026-01-10,Sanctioned,Synthetic demo reason; replace with approved policy,true
+LN0013,F0013,SOC001,Equipment,195000,2026-02-10,2026-02-10,Repaid,Synthetic demo reason; replace with approved policy,true
+LN0014,F0014,SOC002,Input,60000,2026-03-10,2026-03-10,Overdue,Synthetic demo reason; replace with approved policy,true
+LN0015,F0015,SOC003,Crop,185000,2026-04-10,2026-04-10,Applied,Synthetic demo reason; replace with approved policy,true
+LN0016,F0016,SOC001,Equipment,80000,2026-01-10,2026-01-10,Under Review,Synthetic demo reason; replace with approved policy,true
+LN0017,F0017,SOC002,Input,205000,2026-02-10,2026-02-10,Sanctioned,Synthetic demo reason; replace with approved policy,true
+LN0018,F0018,SOC003,Crop,110000,2026-03-10,2026-03-10,Repaid,Synthetic demo reason; replace with approved policy,true
+LN0019,F0019,SOC001,Equipment,125000,2026-04-10,2026-04-10,Overdue,Synthetic demo reason; replace with approved policy,true
+LN0020,F0020,SOC002,Input,65000,2026-01-10,2026-01-10,Applied,Synthetic demo reason; replace with approved policy,true
+LN0021,F0021,SOC003,Crop,250000,2026-02-10,2026-02-10,Under Review,Synthetic demo reason; replace with approved policy,true
+LN0022,F0022,SOC001,Equipment,75000,2026-03-10,2026-03-10,Sanctioned,Synthetic demo reason; replace with approved policy,true
+LN0023,F0023,SOC002,Input,105000,2026-04-10,2026-04-10,Repaid,Synthetic demo reason; replace with approved policy,true
+LN0024,F0024,SOC003,Crop,145000,2026-01-10,2026-01-10,Overdue,Synthetic demo reason; replace with approved policy,true
+LN0025,F0025,SOC001,Equipment,120000,2026-02-10,2026-02-10,Applied,Synthetic demo reason; replace with approved policy,true
+LN0026,F0026,SOC002,Input,150000,2026-03-10,2026-03-10,Under Review,Synthetic demo reason; replace with approved policy,true
+LN0027,F0027,SOC003,Crop,195000,2026-04-10,2026-04-10,Sanctioned,Synthetic demo reason; replace with approved policy,true
+LN0028,F0028,SOC001,Equipment,35000,2026-01-10,2026-01-10,Repaid,Synthetic demo reason; replace with approved policy,true
+LN0029,F0029,SOC002,Input,175000,2026-02-10,2026-02-10,Overdue,Synthetic demo reason; replace with approved policy,true
+LN0030,F0030,SOC003,Crop,40000,2026-03-10,2026-03-10,Applied,Synthetic demo reason; replace with approved policy,true
+LN0031,F0031,SOC001,Equipment,175000,2026-04-10,2026-04-10,Under Review,Synthetic demo reason; replace with approved policy,true
+LN0032,F0032,SOC002,Input,10000,2026-01-10,2026-01-10,Sanctioned,Synthetic demo reason; replace with approved policy,true
+LN0033,F0033,SOC003,Crop,70000,2026-02-10,2026-02-10,Repaid,Synthetic demo reason; replace with approved policy,true
+LN0034,F0034,SOC001,Equipment,190000,2026-03-10,2026-03-10,Overdue,Synthetic demo reason; replace with approved policy,true
+LN0035,F0035,SOC002,Input,235000,2026-04-10,2026-04-10,Applied,Synthetic demo reason; replace with approved policy,true
+LN0036,F0036,SOC003,Crop,185000,2026-01-10,2026-01-10,Under Review,Synthetic demo reason; replace with approved policy,true
+LN0037,F0037,SOC001,Equipment,250000,2026-02-10,2026-02-10,Sanctioned,Synthetic demo reason; replace with approved policy,true
+LN0038,F0038,SOC002,Input,65000,2026-03-10,2026-03-10,Repaid,Synthetic demo reason; replace with approved policy,true
+LN0039,F0039,SOC003,Crop,150000,2026-04-10,2026-04-10,Overdue,Synthetic demo reason; replace with approved policy,true
+LN0040,F0040,SOC001,Equipment,155000,2026-01-10,2026-01-10,Applied,Synthetic demo reason; replace with approved policy,true

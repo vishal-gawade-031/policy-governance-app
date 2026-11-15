@@ -1,0 +1,5 @@
+﻿task_id,society_id,category,requirement_text,source_id,source_locator,due_date,owner_staff_id,status,risk,evidence_file,data_is_synthetic
+CMP001,SOC001,Annual audit,"Record the annual audit requirement and evidence source; confirm the applicable current Act, Rules, amendments and bye-laws.",SRC_ACT1959,Needs legal review,2027-06-30,ST002,Open,High,,true
+CMP002,SOC001,General body meeting,"Track meeting notice, attendance, minutes and resolutions against the society bye-laws and applicable rules.",SRC_RULES,Needs legal review,2026-12-15,ST001,In Progress,Medium,,true
+CMP003,SOC002,Bye-law review,Compare registered bye-laws with current Act and Rules; escalate amendments for qualified review.,SRC_ACT1959,Section reference to be verified,2026-11-30,ST004,Open,High,,true
+CMP004,SOC003,Member records,"Maintain membership application, admission decision and member register evidence as required by verified sources.",SRC_RULES,Rule reference to be verified,2026-10-31,ST005,Completed,Low,demo-evidence-004.pdf,true

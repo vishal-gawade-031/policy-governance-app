@@ -1,0 +1,61 @@
+﻿farmer_id,society_id,name,village,phone_masked,land_acres,primary_crop,member_since,membership_status,preferred_language,data_is_synthetic
+F0001,SOC001,Anil Hegde,K.R. Sagara,98XXXX0001,6.5,Paddy,2016-06-01,Active,Kannada,true
+F0002,SOC002,Lakshmi Urs,Mudhol,98XXXX0002,9.8,Ragi,2017-06-01,Active,Kannada,true
+F0003,SOC003,Ravi Devi,Arabhavi,98XXXX0003,11.5,Sugarcane,2018-06-01,Active,Kannada,true
+F0004,SOC001,Savitha Shetty,Narasimharajapura,98XXXX0004,3.8,Arecanut,2019-06-01,Active,English,true
+F0005,SOC002,Mahesh Reddy,Koppa,98XXXX0005,9.3,Maize,2020-06-01,Active,Kannada,true
+F0006,SOC003,Asha appa,Hosahalli,98XXXX0006,8.6,Paddy,2021-06-01,Active,Kannada,true
+F0007,SOC001,Kumar Patil,Belagola,98XXXX0007,8.1,Ragi,2022-06-01,Active,Kannada,true
+F0008,SOC002,Nirmala Naik,Hulivana,98XXXX0008,1.8,Sugarcane,2023-06-01,Active,English,true
+F0009,SOC003,Suresh Kumar,K.R. Sagara,98XXXX0009,0.8,Arecanut,2024-06-01,Active,Kannada,true
+F0010,SOC001,Geetha Gowda,Mudhol,98XXXX0010,4.9,Maize,2015-06-01,Active,Kannada,true
+F0011,SOC002,Manjunath Hegde,Arabhavi,98XXXX0011,9.1,Paddy,2016-06-01,Active,Kannada,true
+F0012,SOC003,Shobha Urs,Narasimharajapura,98XXXX0012,3.4,Ragi,2017-06-01,Active,English,true
+F0013,SOC001,Prakash Devi,Koppa,98XXXX0013,6.3,Sugarcane,2018-06-01,Under Review,Kannada,true
+F0014,SOC002,Vijaya Shetty,Hosahalli,98XXXX0014,4.2,Arecanut,2019-06-01,Active,Kannada,true
+F0015,SOC003,Basavaraj Reddy,Belagola,98XXXX0015,10.2,Maize,2020-06-01,Active,Kannada,true
+F0016,SOC001,Roopa appa,Hulivana,98XXXX0016,11.4,Paddy,2021-06-01,Active,English,true
+F0017,SOC002,Shankar Patil,K.R. Sagara,98XXXX0017,5.1,Ragi,2022-06-01,Active,Kannada,true
+F0018,SOC003,Meena Naik,Mudhol,98XXXX0018,12.0,Sugarcane,2023-06-01,Active,Kannada,true
+F0019,SOC001,Nagaraj Kumar,Arabhavi,98XXXX0019,1.2,Arecanut,2024-06-01,Active,Kannada,true
+F0020,SOC002,Kavya Gowda,Narasimharajapura,98XXXX0020,9.8,Maize,2015-06-01,Active,English,true
+F0021,SOC003,Anil Hegde,Koppa,98XXXX0021,10.6,Paddy,2016-06-01,Active,Kannada,true
+F0022,SOC001,Lakshmi Urs,Hosahalli,98XXXX0022,2.2,Ragi,2017-06-01,Active,Kannada,true
+F0023,SOC002,Ravi Devi,Belagola,98XXXX0023,8.6,Sugarcane,2018-06-01,Active,Kannada,true
+F0024,SOC003,Savitha Shetty,Hulivana,98XXXX0024,6.9,Arecanut,2019-06-01,Active,English,true
+F0025,SOC001,Mahesh Reddy,K.R. Sagara,98XXXX0025,11.5,Maize,2020-06-01,Active,Kannada,true
+F0026,SOC002,Asha appa,Mudhol,98XXXX0026,2.9,Paddy,2021-06-01,Under Review,Kannada,true
+F0027,SOC003,Kumar Patil,Arabhavi,98XXXX0027,6.7,Ragi,2022-06-01,Active,Kannada,true
+F0028,SOC001,Nirmala Naik,Narasimharajapura,98XXXX0028,10.6,Sugarcane,2023-06-01,Active,English,true
+F0029,SOC002,Suresh Kumar,Koppa,98XXXX0029,7.8,Arecanut,2024-06-01,Active,Kannada,true
+F0030,SOC003,Geetha Gowda,Hosahalli,98XXXX0030,4.1,Maize,2015-06-01,Active,Kannada,true
+F0031,SOC001,Manjunath Hegde,Belagola,98XXXX0031,1.4,Paddy,2016-06-01,Active,Kannada,true
+F0032,SOC002,Shobha Urs,Hulivana,98XXXX0032,11.3,Ragi,2017-06-01,Active,English,true
+F0033,SOC003,Prakash Devi,K.R. Sagara,98XXXX0033,6.0,Sugarcane,2018-06-01,Active,Kannada,true
+F0034,SOC001,Vijaya Shetty,Mudhol,98XXXX0034,12.0,Arecanut,2019-06-01,Active,Kannada,true
+F0035,SOC002,Basavaraj Reddy,Arabhavi,98XXXX0035,2.1,Maize,2020-06-01,Active,Kannada,true
+F0036,SOC003,Roopa appa,Narasimharajapura,98XXXX0036,9.8,Paddy,2021-06-01,Active,English,true
+F0037,SOC001,Shankar Patil,Koppa,98XXXX0037,9.9,Ragi,2022-06-01,Active,Kannada,true
+F0038,SOC002,Meena Naik,Hosahalli,98XXXX0038,11.1,Sugarcane,2023-06-01,Active,Kannada,true
+F0039,SOC003,Nagaraj Kumar,Belagola,98XXXX0039,0.7,Arecanut,2024-06-01,Under Review,Kannada,true
+F0040,SOC001,Kavya Gowda,Hulivana,98XXXX0040,4.8,Maize,2015-06-01,Active,English,true
+F0041,SOC002,Anil Hegde,K.R. Sagara,98XXXX0041,1.1,Paddy,2016-06-01,Active,Kannada,true
+F0042,SOC003,Lakshmi Urs,Mudhol,98XXXX0042,9.1,Ragi,2017-06-01,Active,Kannada,true
+F0043,SOC001,Ravi Devi,Arabhavi,98XXXX0043,4.6,Sugarcane,2018-06-01,Active,Kannada,true
+F0044,SOC002,Savitha Shetty,Narasimharajapura,98XXXX0044,11.5,Arecanut,2019-06-01,Active,English,true
+F0045,SOC003,Mahesh Reddy,Koppa,98XXXX0045,4.8,Maize,2020-06-01,Active,Kannada,true
+F0046,SOC001,Asha appa,Hosahalli,98XXXX0046,9.4,Paddy,2021-06-01,Active,Kannada,true
+F0047,SOC002,Kumar Patil,Belagola,98XXXX0047,10.5,Ragi,2022-06-01,Active,Kannada,true
+F0048,SOC003,Nirmala Naik,Hulivana,98XXXX0048,3.2,Sugarcane,2023-06-01,Active,English,true
+F0049,SOC001,Suresh Kumar,K.R. Sagara,98XXXX0049,6.9,Arecanut,2024-06-01,Active,Kannada,true
+F0050,SOC002,Geetha Gowda,Mudhol,98XXXX0050,11.5,Maize,2015-06-01,Active,Kannada,true
+F0051,SOC003,Manjunath Hegde,Arabhavi,98XXXX0051,6.6,Paddy,2016-06-01,Active,Kannada,true
+F0052,SOC001,Shobha Urs,Narasimharajapura,98XXXX0052,4.6,Ragi,2017-06-01,Under Review,English,true
+F0053,SOC002,Prakash Devi,Koppa,98XXXX0053,3.6,Sugarcane,2018-06-01,Active,Kannada,true
+F0054,SOC003,Vijaya Shetty,Hosahalli,98XXXX0054,9.5,Arecanut,2019-06-01,Active,Kannada,true
+F0055,SOC001,Basavaraj Reddy,Belagola,98XXXX0055,2.7,Maize,2020-06-01,Active,Kannada,true
+F0056,SOC002,Roopa appa,Hulivana,98XXXX0056,7.4,Paddy,2021-06-01,Active,English,true
+F0057,SOC003,Shankar Patil,K.R. Sagara,98XXXX0057,6.9,Ragi,2022-06-01,Active,Kannada,true
+F0058,SOC001,Meena Naik,Mudhol,98XXXX0058,6.9,Sugarcane,2023-06-01,Active,Kannada,true
+F0059,SOC002,Nagaraj Kumar,Arabhavi,98XXXX0059,2.0,Arecanut,2024-06-01,Active,Kannada,true
+F0060,SOC003,Kavya Gowda,Narasimharajapura,98XXXX0060,8.1,Maize,2015-06-01,Active,English,true

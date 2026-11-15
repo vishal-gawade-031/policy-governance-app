@@ -1,0 +1,61 @@
+﻿activity_id,farmer_id,season,crop,area_acres,input_support_requested,request_date,status,data_is_synthetic
+CA0001,F0001,Kharif 2026,Paddy,4.6,Fertilizer,2026-02-02,Approved,true
+CA0002,F0002,Kharif 2026,Ragi,1.9,Equipment,2026-03-03,Fulfilled,true
+CA0003,F0003,Kharif 2026,Sugarcane,1.9,Irrigation,2026-04-04,Needs Documents,true
+CA0004,F0004,Kharif 2026,Arecanut,4.6,Seed,2026-05-05,Submitted,true
+CA0005,F0005,Kharif 2026,Maize,3.1,Fertilizer,2026-06-06,Approved,true
+CA0006,F0006,Kharif 2026,Paddy,1.7,Equipment,2026-01-07,Fulfilled,true
+CA0007,F0007,Kharif 2026,Ragi,0.4,Irrigation,2026-02-08,Needs Documents,true
+CA0008,F0008,Kharif 2026,Sugarcane,3.9,Seed,2026-03-09,Submitted,true
+CA0009,F0009,Kharif 2026,Arecanut,2.0,Fertilizer,2026-04-10,Approved,true
+CA0010,F0010,Kharif 2026,Maize,2.5,Equipment,2026-05-11,Fulfilled,true
+CA0011,F0011,Kharif 2026,Paddy,1.7,Irrigation,2026-06-12,Needs Documents,true
+CA0012,F0012,Kharif 2026,Ragi,3.3,Seed,2026-01-13,Submitted,true
+CA0013,F0013,Kharif 2026,Sugarcane,3.8,Fertilizer,2026-02-14,Approved,true
+CA0014,F0014,Kharif 2026,Arecanut,1.8,Equipment,2026-03-15,Fulfilled,true
+CA0015,F0015,Kharif 2026,Maize,0.7,Irrigation,2026-04-16,Needs Documents,true
+CA0016,F0016,Kharif 2026,Paddy,4.9,Seed,2026-05-17,Submitted,true
+CA0017,F0017,Kharif 2026,Ragi,4.6,Fertilizer,2026-06-18,Approved,true
+CA0018,F0018,Kharif 2026,Sugarcane,0.5,Equipment,2026-01-19,Fulfilled,true
+CA0019,F0019,Kharif 2026,Arecanut,3.0,Irrigation,2026-02-20,Needs Documents,true
+CA0020,F0020,Kharif 2026,Maize,3.6,Seed,2026-03-21,Submitted,true
+CA0021,F0021,Kharif 2026,Paddy,2.3,Fertilizer,2026-04-22,Approved,true
+CA0022,F0022,Kharif 2026,Ragi,3.8,Equipment,2026-05-23,Fulfilled,true
+CA0023,F0023,Kharif 2026,Sugarcane,4.8,Irrigation,2026-06-24,Needs Documents,true
+CA0024,F0024,Kharif 2026,Arecanut,3.1,Seed,2026-01-25,Submitted,true
+CA0025,F0025,Kharif 2026,Maize,2.2,Fertilizer,2026-02-26,Approved,true
+CA0026,F0026,Kharif 2026,Paddy,1.3,Equipment,2026-03-27,Fulfilled,true
+CA0027,F0027,Kharif 2026,Ragi,1.6,Irrigation,2026-04-01,Needs Documents,true
+CA0028,F0028,Kharif 2026,Sugarcane,1.1,Seed,2026-05-02,Submitted,true
+CA0029,F0029,Kharif 2026,Arecanut,0.9,Fertilizer,2026-06-03,Approved,true
+CA0030,F0030,Kharif 2026,Maize,1.4,Equipment,2026-01-04,Fulfilled,true
+CA0031,F0031,Kharif 2026,Paddy,4.3,Irrigation,2026-02-05,Needs Documents,true
+CA0032,F0032,Kharif 2026,Ragi,2.9,Seed,2026-03-06,Submitted,true
+CA0033,F0033,Kharif 2026,Sugarcane,4.1,Fertilizer,2026-04-07,Approved,true
+CA0034,F0034,Kharif 2026,Arecanut,4.6,Equipment,2026-05-08,Fulfilled,true
+CA0035,F0035,Kharif 2026,Maize,4.1,Irrigation,2026-06-09,Needs Documents,true
+CA0036,F0036,Kharif 2026,Paddy,0.6,Seed,2026-01-10,Submitted,true
+CA0037,F0037,Kharif 2026,Ragi,4.7,Fertilizer,2026-02-11,Approved,true
+CA0038,F0038,Kharif 2026,Sugarcane,0.8,Equipment,2026-03-12,Fulfilled,true
+CA0039,F0039,Kharif 2026,Arecanut,3.9,Irrigation,2026-04-13,Needs Documents,true
+CA0040,F0040,Kharif 2026,Maize,4.3,Seed,2026-05-14,Submitted,true
+CA0041,F0041,Kharif 2026,Paddy,3.4,Fertilizer,2026-06-15,Approved,true
+CA0042,F0042,Kharif 2026,Ragi,2.3,Equipment,2026-01-16,Fulfilled,true
+CA0043,F0043,Kharif 2026,Sugarcane,0.7,Irrigation,2026-02-17,Needs Documents,true
+CA0044,F0044,Kharif 2026,Arecanut,0.8,Seed,2026-03-18,Submitted,true
+CA0045,F0045,Kharif 2026,Maize,3.3,Fertilizer,2026-04-19,Approved,true
+CA0046,F0046,Kharif 2026,Paddy,1.5,Equipment,2026-05-20,Fulfilled,true
+CA0047,F0047,Kharif 2026,Ragi,2.8,Irrigation,2026-06-21,Needs Documents,true
+CA0048,F0048,Kharif 2026,Sugarcane,1.6,Seed,2026-01-22,Submitted,true
+CA0049,F0049,Kharif 2026,Arecanut,1.2,Fertilizer,2026-02-23,Approved,true
+CA0050,F0050,Kharif 2026,Maize,1.8,Equipment,2026-03-24,Fulfilled,true
+CA0051,F0051,Kharif 2026,Paddy,3.7,Irrigation,2026-04-25,Needs Documents,true
+CA0052,F0052,Kharif 2026,Ragi,2.6,Seed,2026-05-26,Submitted,true
+CA0053,F0053,Kharif 2026,Sugarcane,2.2,Fertilizer,2026-06-27,Approved,true
+CA0054,F0054,Kharif 2026,Arecanut,2.6,Equipment,2026-01-01,Fulfilled,true
+CA0055,F0055,Kharif 2026,Maize,2.9,Irrigation,2026-02-02,Needs Documents,true
+CA0056,F0056,Kharif 2026,Paddy,2.8,Seed,2026-03-03,Submitted,true
+CA0057,F0057,Kharif 2026,Ragi,2.4,Fertilizer,2026-04-04,Approved,true
+CA0058,F0058,Kharif 2026,Sugarcane,4.8,Equipment,2026-05-05,Fulfilled,true
+CA0059,F0059,Kharif 2026,Arecanut,3.9,Irrigation,2026-06-06,Needs Documents,true
+CA0060,F0060,Kharif 2026,Maize,1.5,Seed,2026-01-07,Submitted,true

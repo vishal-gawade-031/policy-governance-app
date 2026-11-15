@@ -1,0 +1,13 @@
+﻿meeting_id,society_id,meeting_type,scheduled_date,notice_sent_date,minutes_file,attendance_count,resolution_count,minutes_status,data_is_synthetic
+ME001,SOC001,General Body,2026-02-20,2026-02-05,,11,1,Approved,true
+ME002,SOC002,Audit Review,2026-03-20,2026-03-05,,12,2,Missing,true
+ME003,SOC003,Board,2026-04-20,2026-04-05,,13,3,Draft,true
+ME004,SOC001,General Body,2026-05-20,2026-05-05,,14,4,Approved,true
+ME005,SOC002,Audit Review,2026-06-20,2026-06-05,,15,0,Missing,true
+ME006,SOC003,Board,2026-01-20,2026-01-05,,16,1,Draft,true
+ME007,SOC001,General Body,2026-02-20,2026-02-05,,17,2,Approved,true
+ME008,SOC002,Audit Review,2026-03-20,2026-03-05,,18,3,Missing,true
+ME009,SOC003,Board,2026-04-20,2026-04-05,,19,4,Draft,true
+ME010,SOC001,General Body,2026-05-20,2026-05-05,,20,0,Approved,true
+ME011,SOC002,Audit Review,2026-06-20,2026-06-05,,21,1,Missing,true
+ME012,SOC003,Board,2026-01-20,2026-01-05,,22,2,Draft,true

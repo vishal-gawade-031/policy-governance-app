@@ -1,0 +1,85 @@
+{
+  "timestamp": "2026-09-30T01:26:56.363924",
+  "project": "AI-Powered Policy Intelligence and Governance Compliance System for Cooperative Societies",
+  "total_tests": 62,
+  "passed": 62,
+  "failed": 0,
+  "skipped": 0,
+  "pass_rate_percent": 100.0,
+  "rag_evaluation": {
+    "total_benchmark_queries": 31,
+    "passed": 31,
+    "failed": 0,
+    "source_hit_rate_percent": 100.0,
+    "citation_correctness_percent": 100.0,
+    "unsupported_accuracy_percent": 100.0
+  },
+  "test_categories": [
+    {
+      "category": "Authentication (TC001 - TC008)",
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "category": "Membership Management (TC009 - TC016)",
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "category": "Document Upload & Processing (TC017 - TC021)",
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "category": "RAG Intelligence & Citations (TC022 - TC030)",
+      "total": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "category": "Chatbot & History (TC031 - TC037)",
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "category": "Compliance Engine & Issues (TC038 - TC044)",
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "category": "Meetings & Governance (TC045 - TC049)",
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "category": "Grievance & Redressal (TC050 - TC053)",
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "category": "Admin & Role Management (TC054 - TC058)",
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "category": "Reporting & Exports (TC059 - TC061)",
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "category": "Health & System Verification (TC062)",
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  ]
+}
