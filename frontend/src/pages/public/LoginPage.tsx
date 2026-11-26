@@ -377,9 +377,12 @@ export const LoginPage: React.FC = () => {
                     <input
                       type="tel"
                       value={phone}
+                      maxLength={10}
                       onChange={(e) => setPhone(e.target.value)}
                       className="block w-full pl-9 pr-3 py-2.5 bg-white/95 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                       placeholder="9845XXXXXX"
+                        inputMode="numeric"
+      pattern="[0-9]{10}"
                     />
                   </div>
                 </div>
