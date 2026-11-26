@@ -93,7 +93,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
           {/* Quick Role Switcher for seamless demonstration */}
           <div className="flex items-center gap-3">
-            <div className="hidden md:flex items-center bg-slate-800/80 p-1 rounded-xl border border-slate-700">
+            {/* <div className="hidden md:flex items-center bg-slate-800/80 p-1 rounded-xl border border-slate-700">
               <span className="text-xs text-slate-400 px-2 font-medium">Quick Role Demo:</span>
               {(['farmer', 'staff', 'admin'] as const).map((r) => (
                 <button
@@ -108,7 +108,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                   {r}
                 </button>
               ))}
-            </div>
+            </div> */}
 
             {/* User Profile Badge */}
             <div className="flex items-center gap-3 pl-3 border-l border-slate-700/80">
@@ -193,3 +193,4 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
     </div>
   );
 };
+// changes

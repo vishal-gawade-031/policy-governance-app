@@ -18,6 +18,22 @@ class UserCreate(BaseModel):
     full_name: str
     role: str = "farmer"
     society_id: Optional[str] = None
+    village: Optional[str] = "Mandya"
+    phone: Optional[str] = None
+    land_acres: Optional[float] = 2.0
+    primary_crop: Optional[str] = "Paddy"
+    preferred_language: Optional[str] = "Kannada"
+
+class FarmerSignupRequest(BaseModel):
+    full_name: str = Field(..., min_length=2, max_length=255)
+    email: str = Field(..., min_length=5, max_length=255)
+    password: str = Field(..., min_length=6, max_length=128)
+    society_id: Optional[str] = "SOC001"
+    village: str = Field(default="Mandya", min_length=2, max_length=150)
+    phone: Optional[str] = None
+    land_acres: float = Field(default=2.0, ge=0.0)
+    primary_crop: Optional[str] = "Paddy"
+    preferred_language: str = "Kannada"
 
 class UserOut(BaseModel):
     id: int

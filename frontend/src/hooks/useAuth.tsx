@@ -2,10 +2,23 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, AuthResponse } from '../types';
 import api from '../services/api';
 
+export interface FarmerSignupPayload {
+  full_name: string;
+  email: string;
+  password: string;
+  society_id: string;
+  village: string;
+  phone?: string;
+  land_acres: number;
+  primary_crop: string;
+  preferred_language: string;
+}
+
 interface AuthContextType {
   user: User | null;
   token: string | null;
   login: (email: string, password?: string) => Promise<boolean>;
+  signup: (payload: FarmerSignupPayload) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
   switchRole: (role: 'farmer' | 'staff' | 'admin') => Promise<void>;
   loading: boolean;
@@ -53,6 +66,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const signup = async (
+    payload: FarmerSignupPayload
+  ): Promise<{ success: boolean; error?: string }> => {
+    try {
+      const res = await api.post<AuthResponse>('/api/auth/signup', payload);
+      const { access_token, user: createdUser } = res.data;
+      localStorage.setItem('token', access_token);
+      localStorage.setItem('user', JSON.stringify(createdUser));
+      setToken(access_token);
+      setUser(createdUser);
+      return { success: true };
+    } catch (err: any) {
+      const detail =
+        err?.response?.data?.detail ||
+        'Could not create farmer account. Please check your details and try again.';
+      return { success: false, error: typeof detail === 'string' ? detail : 'Signup failed' };
+    }
+  };
+
   const switchRole = async (role: 'farmer' | 'staff' | 'admin') => {
     const roleEmails = {
       farmer: 'farmer@example.com',
@@ -70,7 +102,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, switchRole, loading }}>
+    <AuthContext.Provider value={{ user, token, login, signup, logout, switchRole, loading }}>
       {children}
     </AuthContext.Provider>
   );

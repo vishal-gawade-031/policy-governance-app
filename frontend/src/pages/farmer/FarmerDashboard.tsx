@@ -40,13 +40,13 @@ export const FarmerDashboard: React.FC = () => {
         <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-400/30 mb-3">
             <ShieldCheck className="w-4 h-4" />
-            <span>Verified Cooperative Member • Mandya Taluk</span>
+            <span>Verified Cooperative Member • {profile?.village || user?.society_id || 'SOC001'}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Namaskara, {user?.full_name || 'Farmer Member'}!
+            Namaskara, {profile?.name || user?.full_name || 'Farmer Member'}!
           </h1>
           <p className="mt-2 text-sm text-emerald-100/90 leading-relaxed">
-            Welcome to the Kaveri Farmers Cooperative Society portal. Access your agricultural credit records,
+            Welcome to the Cooperative Society Farmer Portal ({profile?.society_id || user?.society_id || 'SOC001'}). Access your agricultural credit records,
             track crop support subsidies, and consult our AI legal policy assistant for cooperative rights.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -73,22 +73,22 @@ export const FarmerDashboard: React.FC = () => {
         <StatCard
           title="Membership Status"
           value={profile?.membership_status || 'Active'}
-          subtitle={`Member ID: ${profile?.member_id || 'F0001'}`}
+          subtitle={`Member ID: ${profile?.member_id || 'Pending'}`}
           icon={FileCheck}
           color="emerald"
           onClick={() => navigate('/farmer/membership')}
         />
         <StatCard
           title="Registered Agricultural Land"
-          value={`${profile?.land_acres || '6.5'} Acres`}
-          subtitle={`Primary Crop: ${profile?.primary_crop || 'Paddy'}`}
+          value={`${profile?.land_acres ?? 0} Acres`}
+          subtitle={`Primary Crop: ${profile?.primary_crop || 'Not specified'}`}
           icon={Sprout}
           color="blue"
           onClick={() => navigate('/farmer/profile')}
         />
         <StatCard
           title="Submitted Applications"
-          value={applications.length || '3'}
+          value={applications.length}
           subtitle="Support requests & documents"
           icon={CreditCard}
           color="amber"
@@ -96,7 +96,7 @@ export const FarmerDashboard: React.FC = () => {
         />
         <StatCard
           title="My Grievances"
-          value={complaints.length || '1'}
+          value={complaints.length}
           subtitle="Redressal tracking"
           icon={MessageSquare}
           color="purple"

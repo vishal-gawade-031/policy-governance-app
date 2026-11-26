@@ -4056,32 +4056,8 @@
     "reviewer_status": "Verified"
   },
   {
-    "chunk_id": "SRC_CUSTOM_009_CH_0001",
-    "source_id": "SRC_CUSTOM_009",
-    "document_name": "Test Society Resolution",
-    "section_or_rule": "Page 1",
-    "page_number": 1,
-    "topic": "Meetings & Resolutions",
-    "text": "Notice of General Body Meeting and Resolution details.",
-    "source_url": "",
-    "version": "1.0",
-    "reviewer_status": "Verified"
-  },
-  {
-    "chunk_id": "SRC_CUSTOM_010_CH_0001",
-    "source_id": "SRC_CUSTOM_010",
-    "document_name": "Test Society Resolution",
-    "section_or_rule": "Page 1",
-    "page_number": 1,
-    "topic": "Meetings & Resolutions",
-    "text": "Notice of General Body Meeting and Resolution details.",
-    "source_url": "",
-    "version": "1.0",
-    "reviewer_status": "Verified"
-  },
-  {
-    "chunk_id": "SRC_CUSTOM_011_CH_0001",
-    "source_id": "SRC_CUSTOM_011",
+    "chunk_id": "SRC_CUSTOM_012_CH_0001",
+    "source_id": "SRC_CUSTOM_012",
     "document_name": "Test Society Resolution",
     "section_or_rule": "Page 1",
     "page_number": 1,

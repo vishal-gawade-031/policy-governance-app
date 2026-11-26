@@ -1,25 +1,41 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { useAuth } from '../../hooks/useAuth';
 import { FileText, PlusCircle, CheckCircle2, Clock, AlertCircle, XCircle } from 'lucide-react';
 
 export const FarmerApplications: React.FC = () => {
+  const { user } = useAuth();
   const [applications, setApplications] = useState<any[]>([]);
   const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({
-    applicant_name: 'Anil Hegde',
-    applicant_phone: '9845112233',
-    village: 'K.R. Sagara',
-    land_acres: 4.5,
+    applicant_name: user?.full_name || '',
+    applicant_phone: '',
+    village: '',
+    land_acres: 2.0,
     primary_crop: 'Paddy',
-    society_id: 'SOC001'
+    society_id: user?.society_id || 'SOC001'
   });
   const [loading, setLoading] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
 
   const loadApplications = async () => {
     try {
-      const res = await api.get('/api/applications');
-      setApplications(res.data);
+      const [appRes, memRes] = await Promise.all([
+        api.get('/api/applications'),
+        api.get('/api/members'),
+      ]);
+      setApplications(appRes.data);
+      if (memRes.data.length > 0) {
+        const m = memRes.data[0];
+        setFormData((prev) => ({
+          ...prev,
+          applicant_name: prev.applicant_name || m.name || user?.full_name || '',
+          village: prev.village || m.village || '',
+          land_acres: m.land_acres ?? prev.land_acres,
+          primary_crop: m.primary_crop || prev.primary_crop,
+          society_id: m.society_id || user?.society_id || 'SOC001',
+        }));
+      }
     } catch (err) {
       console.error('Error fetching applications:', err);
     }

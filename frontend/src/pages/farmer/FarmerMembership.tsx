@@ -1,7 +1,31 @@
-import React from 'react';
-import { Award, CheckCircle2, Shield, BookOpen, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Award, CheckCircle2, Shield, BookOpen } from 'lucide-react';
+import { useAuth } from '../../hooks/useAuth';
+import api from '../../services/api';
 
 export const FarmerMembership: React.FC = () => {
+  const { user } = useAuth();
+  const [profile, setProfile] = useState<any>(null);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const res = await api.get('/api/members');
+        if (res.data.length > 0) {
+          setProfile(res.data[0]);
+        }
+      } catch (err) {
+        console.error('Error fetching member profile:', err);
+      }
+    };
+    fetchProfile();
+  }, []);
+
+  const displayName = profile?.name || user?.full_name || 'Farmer Member';
+  const societyId = profile?.society_id || user?.society_id || 'SOC001';
+  const memberId = profile?.member_id || 'Pending';
+  const status = profile?.membership_status || 'Active';
+
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
@@ -18,17 +42,19 @@ export const FarmerMembership: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
-                Active Member Certificate
+                {status} Member Certificate
               </span>
               <h2 className="text-2xl font-bold text-slate-900 mt-2">
-                Anil Hegde (Farmer Member)
+                {displayName}
               </h2>
               <p className="text-sm text-slate-600 mt-1">
-                Kaveri Farmers Cooperative Society (Reg No: SYN-KA-001)
+                {societyId === 'SOC001'
+                  ? 'Kaveri Farmers Cooperative Society (Reg No: SYN-KA-001)'
+                  : `Registered Cooperative Society (${societyId})`}
               </p>
               <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-slate-700">
-                <div>Member ID: <span className="text-emerald-700">F0001</span></div>
-                <div>Share Capital: <span className="text-emerald-700">INR 5,000 (50 Shares)</span></div>
+                <div>Member ID: <span className="text-emerald-700">{memberId}</span></div>
+                <div>Village: <span className="text-emerald-700">{profile?.village || 'Registered Area'}</span></div>
                 <div>Voting Status: <span className="text-emerald-700">Eligible (1 Vote)</span></div>
               </div>
             </div>

@@ -43,11 +43,11 @@ export const FarmerProfile: React.FC = () => {
             </div>
             <div>
               <div className="text-xs text-slate-500">Member Registration ID</div>
-              <div className="text-sm font-semibold text-emerald-800">{profile?.member_id || 'F0001'}</div>
+              <div className="text-sm font-semibold text-emerald-800">{profile?.member_id || 'Pending'}</div>
             </div>
             <div>
               <div className="text-xs text-slate-500">Registered Phone</div>
-              <div className="text-sm font-semibold text-slate-700">{profile?.phone_masked || '98XXXX0001'}</div>
+              <div className="text-sm font-semibold text-slate-700">{profile?.phone_masked || 'Not provided'}</div>
             </div>
             <div>
               <div className="text-xs text-slate-500">Language Preference</div>
@@ -62,20 +62,24 @@ export const FarmerProfile: React.FC = () => {
             <div>
               <div className="text-xs text-slate-500">Registered Society</div>
               <div className="text-base font-bold text-slate-900">
-                {profile?.society_id === 'SOC001' ? 'Kaveri Farmers Cooperative Society' : profile?.society_id || 'SOC001'}
+                {(profile?.society_id || user?.society_id) === 'SOC001'
+                  ? 'Kaveri Farmers Cooperative Society (SOC001)'
+                  : profile?.society_id || user?.society_id || 'SOC001'}
               </div>
             </div>
             <div>
               <div className="text-xs text-slate-500">Village / Jurisdiction</div>
-              <div className="text-sm font-semibold text-slate-800">{profile?.village || 'K.R. Sagara, Srirangapatna'}</div>
+              <div className="text-sm font-semibold text-slate-800">{profile?.village || 'Not specified'}</div>
             </div>
             <div>
               <div className="text-xs text-slate-500">Land Holding (Acres)</div>
-              <div className="text-sm font-semibold text-emerald-700">{profile?.land_acres || '6.5'} Acres (Paddy/Sugarcane)</div>
+              <div className="text-sm font-semibold text-emerald-700">
+                {profile?.land_acres ?? 0} Acres ({profile?.primary_crop || 'Not specified'})
+              </div>
             </div>
             <div>
               <div className="text-xs text-slate-500">Membership Date</div>
-              <div className="text-sm font-semibold text-slate-700">{profile?.member_since || '2016-06-01'}</div>
+              <div className="text-sm font-semibold text-slate-700">{profile?.member_since || 'Active'}</div>
             </div>
           </div>
         </div>

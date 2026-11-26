@@ -62,6 +62,55 @@ def test_tc008_staff_accessing_admin_only_api():
     res = client.get("/api/admin/settings", headers=headers)
     assert res.status_code == 403
 
+def test_tc008b_farmer_signup_multiple_accounts():
+    import uuid
+    soc_res = client.get("/api/auth/societies")
+    assert soc_res.status_code == 200
+    assert isinstance(soc_res.json(), list)
+
+    created_emails = []
+    for idx in range(1, 3):
+        unique_email = f"farmer_{uuid.uuid4().hex[:8]}_{idx}@example.com"
+        payload = {
+            "full_name": f"Test Farmer {idx}",
+            "email": unique_email,
+            "password": "Password123",
+            "society_id": "SOC001",
+            "village": f"Village {idx}",
+            "phone": f"984500112{idx}",
+            "land_acres": 3.5 + idx,
+            "primary_crop": "Paddy",
+            "preferred_language": "Kannada"
+        }
+        res = client.post("/api/auth/signup", json=payload)
+        assert res.status_code == 200, f"Signup failed: {res.text}"
+        data = res.json()
+        assert "access_token" in data
+        assert data["user"]["role"] == "farmer"
+        assert data["user"]["email"] == unique_email
+        assert data["member_id"].startswith("F")
+        created_emails.append((unique_email, data["access_token"], payload["full_name"]))
+
+    # Duplicate email should fail with 400
+    dup_res = client.post("/api/auth/signup", json={
+        "full_name": "Duplicate Farmer",
+        "email": created_emails[0][0],
+        "password": "Password123",
+        "village": "Mandya"
+    })
+    assert dup_res.status_code == 400
+
+    # Each new farmer can login and only sees their own member profile
+    for email_addr, _, full_name in created_emails:
+        login_res = client.post("/api/auth/login", json={"email": email_addr, "password": "Password123"})
+        assert login_res.status_code == 200
+        tok = login_res.json()["access_token"]
+        mem_res = client.get("/api/members", headers={"Authorization": f"Bearer {tok}"})
+        assert mem_res.status_code == 200
+        members = mem_res.json()
+        assert len(members) == 1
+        assert members[0]["name"] == full_name
+
 # ==========================================
 # MEMBERSHIP TESTS (TC009 - TC016)
 # ==========================================

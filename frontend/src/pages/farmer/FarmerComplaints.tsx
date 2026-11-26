@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { useAuth } from '../../hooks/useAuth';
 import { MessageSquare, PlusCircle, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
 
 export const FarmerComplaints: React.FC = () => {
+  const { user } = useAuth();
   const [complaints, setComplaints] = useState<any[]>([]);
   const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({
-    complainant_name: 'Anil Hegde',
+    complainant_name: user?.full_name || '',
     category: 'Crop Support',
     description: '',
-    society_id: 'SOC001'
+    society_id: user?.society_id || 'SOC001'
   });
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState('');
