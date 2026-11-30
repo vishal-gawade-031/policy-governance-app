@@ -4,7 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import {
   LayoutDashboard, Users, FileCheck, FileText, CheckSquare,
   Calendar, ShieldAlert, MessageSquare, Bot, Settings, LogOut,
-  Building2, BookOpen, AlertCircle, BarChart3, Menu, X, Landmark
+  Building2, BookOpen, AlertCircle, BarChart3, Menu, X, Landmark, Sprout, Wallet
 } from 'lucide-react';
 
 interface DashboardLayoutProps {
@@ -22,15 +22,18 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
     { label: 'Farmer Profile & Land', path: '/farmer/profile', icon: Users },
     { label: 'Membership Status', path: '/farmer/membership', icon: FileCheck },
     { label: 'My Applications', path: '/farmer/applications', icon: FileText },
+    { label: 'Crop Loans', path: '/farmer/crop-loans', icon: Sprout },
+    { label: 'Demo Bank (Simulation)', path: '/farmer/demo-bank', icon: Wallet },
     { label: 'Society Notices', path: '/farmer/notices', icon: Calendar },
     { label: 'Complaints / Grievances', path: '/farmer/complaints', icon: MessageSquare },
-    { label: 'AI Policy Assistant', path: '/farmer/chatbot', icon: Bot },
+    { label: 'AI Policy & Loan Assistant', path: '/farmer/chatbot', icon: Bot },
   ];
 
   const staffNav = [
     { label: 'Staff Dashboard', path: '/staff/dashboard', icon: LayoutDashboard },
     { label: 'Members Directory', path: '/staff/members', icon: Users },
     { label: 'Application Review', path: '/staff/applications', icon: FileCheck },
+    { label: 'Crop Loan Verification', path: '/staff/crop-loans', icon: Sprout },
     { label: 'Document Verification', path: '/staff/documents', icon: FileText },
     { label: 'Compliance Engine', path: '/staff/compliance', icon: CheckSquare },
     { label: 'Meetings & Minutes', path: '/staff/meetings', icon: Calendar },
@@ -41,6 +44,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
   const adminNav = [
     { label: 'Governance Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
+    { label: 'Crop Loans & Analytics', path: '/admin/crop-loans', icon: Sprout },
     { label: 'User & Role Management', path: '/admin/users', icon: Users },
     { label: 'Societies Directory', path: '/admin/societies', icon: Building2 },
     { label: 'Legal Documents', path: '/admin/documents', icon: BookOpen },
@@ -54,7 +58,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
   ];
 
   const currentRole = user?.role || 'farmer';
-  const navItems = currentRole === 'admin' ? adminNav : currentRole === 'staff' ? staffNav : farmerNav;
+  const navItems =
+    currentRole === 'admin' || currentRole === 'compliance_officer'
+      ? adminNav
+      : currentRole === 'staff'
+        ? staffNav
+        : farmerNav;
 
   const handleRoleSwitch = async (role: 'farmer' | 'staff' | 'admin') => {
     await switchRole(role);

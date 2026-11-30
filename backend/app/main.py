@@ -8,7 +8,7 @@ from backend.app.database.session import engine, Base
 from backend.app.models.models import *  # Import all models for table creation
 from backend.app.api import (
     health, auth, members, applications, documents,
-    rag, chat, compliance, meetings, complaints, reports, admin
+    rag, chat, compliance, meetings, complaints, reports, admin, crop_loans
 )
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -50,6 +50,7 @@ app.include_router(meetings.router)
 app.include_router(complaints.router)
 app.include_router(reports.router)
 app.include_router(admin.router)
+app.include_router(crop_loans.router)
 
 @app.get("/")
 def root():

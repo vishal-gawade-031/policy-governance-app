@@ -16,6 +16,8 @@ import { FarmerApplications } from './pages/farmer/FarmerApplications';
 import { FarmerComplaints } from './pages/farmer/FarmerComplaints';
 import { FarmerNotices } from './pages/farmer/FarmerNotices';
 import { FarmerChatbot } from './pages/farmer/FarmerChatbot';
+import { FarmerCropLoans } from './pages/farmer/FarmerCropLoans';
+import { FarmerDemoBank } from './pages/farmer/FarmerDemoBank';
 
 // Staff Pages
 import { StaffDashboard } from './pages/staff/StaffDashboard';
@@ -27,6 +29,7 @@ import { StaffMeetings } from './pages/staff/StaffMeetings';
 import { StaffAudit } from './pages/staff/StaffAudit';
 import { StaffComplaints } from './pages/staff/StaffComplaints';
 import { StaffChatbot } from './pages/staff/StaffChatbot';
+import { StaffCropLoans } from './pages/staff/StaffCropLoans';
 
 // Admin Pages
 import { AdminDashboard } from './pages/admin/AdminDashboard';
@@ -39,6 +42,7 @@ import { AdminKnowledgeBase } from './pages/admin/AdminKnowledgeBase';
 import { AdminReports } from './pages/admin/AdminReports';
 import { AdminActivity } from './pages/admin/AdminActivity';
 import { AdminSettings } from './pages/admin/AdminSettings';
+import { AdminCropLoans } from './pages/admin/AdminCropLoans';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode; allowedRoles?: string[] }> = ({
   children,
@@ -52,7 +56,12 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; allowedRoles?: strin
     return <Navigate to="/login" replace />;
   }
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    const target = user.role === 'admin' ? '/admin/dashboard' : user.role === 'staff' ? '/staff/dashboard' : '/farmer/dashboard';
+    const target =
+      user.role === 'admin' || user.role === 'compliance_officer'
+        ? '/admin/dashboard'
+        : user.role === 'staff'
+          ? '/staff/dashboard'
+          : '/farmer/dashboard';
     return <Navigate to={target} replace />;
   }
   return <DashboardLayout>{children}</DashboardLayout>;
@@ -74,7 +83,13 @@ export const AppRoutes: React.FC = () => {
         element={
           user ? (
             <Navigate
-              to={user.role === 'admin' ? '/admin/dashboard' : user.role === 'staff' ? '/staff/dashboard' : '/farmer/dashboard'}
+              to={
+                user.role === 'admin' || user.role === 'compliance_officer'
+                  ? '/admin/dashboard'
+                  : user.role === 'staff'
+                    ? '/staff/dashboard'
+                    : '/farmer/dashboard'
+              }
               replace
             />
           ) : (
@@ -88,23 +103,27 @@ export const AppRoutes: React.FC = () => {
       <Route path="/farmer/profile" element={<ProtectedRoute allowedRoles={['farmer', 'staff', 'admin']}><FarmerProfile /></ProtectedRoute>} />
       <Route path="/farmer/membership" element={<ProtectedRoute allowedRoles={['farmer', 'staff', 'admin']}><FarmerMembership /></ProtectedRoute>} />
       <Route path="/farmer/applications" element={<ProtectedRoute allowedRoles={['farmer', 'staff', 'admin']}><FarmerApplications /></ProtectedRoute>} />
+      <Route path="/farmer/crop-loans" element={<ProtectedRoute allowedRoles={['farmer', 'staff', 'admin']}><FarmerCropLoans /></ProtectedRoute>} />
+      <Route path="/farmer/demo-bank" element={<ProtectedRoute allowedRoles={['farmer', 'staff', 'admin']}><FarmerDemoBank /></ProtectedRoute>} />
       <Route path="/farmer/complaints" element={<ProtectedRoute allowedRoles={['farmer', 'staff', 'admin']}><FarmerComplaints /></ProtectedRoute>} />
       <Route path="/farmer/notices" element={<ProtectedRoute allowedRoles={['farmer', 'staff', 'admin']}><FarmerNotices /></ProtectedRoute>} />
       <Route path="/farmer/chatbot" element={<ProtectedRoute allowedRoles={['farmer', 'staff', 'admin']}><FarmerChatbot /></ProtectedRoute>} />
 
       {/* Staff Routes */}
-      <Route path="/staff/dashboard" element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffDashboard /></ProtectedRoute>} />
-      <Route path="/staff/members" element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffMembers /></ProtectedRoute>} />
-      <Route path="/staff/applications" element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffApplications /></ProtectedRoute>} />
-      <Route path="/staff/documents" element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffDocuments /></ProtectedRoute>} />
-      <Route path="/staff/compliance" element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffCompliance /></ProtectedRoute>} />
-      <Route path="/staff/meetings" element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffMeetings /></ProtectedRoute>} />
-      <Route path="/staff/audit" element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffAudit /></ProtectedRoute>} />
-      <Route path="/staff/complaints" element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffComplaints /></ProtectedRoute>} />
-      <Route path="/staff/chatbot" element={<ProtectedRoute allowedRoles={['staff', 'admin']}><StaffChatbot /></ProtectedRoute>} />
+      <Route path="/staff/dashboard" element={<ProtectedRoute allowedRoles={['staff', 'admin', 'compliance_officer']}><StaffDashboard /></ProtectedRoute>} />
+      <Route path="/staff/members" element={<ProtectedRoute allowedRoles={['staff', 'admin', 'compliance_officer']}><StaffMembers /></ProtectedRoute>} />
+      <Route path="/staff/applications" element={<ProtectedRoute allowedRoles={['staff', 'admin', 'compliance_officer']}><StaffApplications /></ProtectedRoute>} />
+      <Route path="/staff/crop-loans" element={<ProtectedRoute allowedRoles={['staff', 'admin', 'compliance_officer']}><StaffCropLoans /></ProtectedRoute>} />
+      <Route path="/staff/documents" element={<ProtectedRoute allowedRoles={['staff', 'admin', 'compliance_officer']}><StaffDocuments /></ProtectedRoute>} />
+      <Route path="/staff/compliance" element={<ProtectedRoute allowedRoles={['staff', 'admin', 'compliance_officer']}><StaffCompliance /></ProtectedRoute>} />
+      <Route path="/staff/meetings" element={<ProtectedRoute allowedRoles={['staff', 'admin', 'compliance_officer']}><StaffMeetings /></ProtectedRoute>} />
+      <Route path="/staff/audit" element={<ProtectedRoute allowedRoles={['staff', 'admin', 'compliance_officer']}><StaffAudit /></ProtectedRoute>} />
+      <Route path="/staff/complaints" element={<ProtectedRoute allowedRoles={['staff', 'admin', 'compliance_officer']}><StaffComplaints /></ProtectedRoute>} />
+      <Route path="/staff/chatbot" element={<ProtectedRoute allowedRoles={['staff', 'admin', 'compliance_officer']}><StaffChatbot /></ProtectedRoute>} />
 
-      {/* Admin Routes */}
-      <Route path="/admin/dashboard" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard /></ProtectedRoute>} />
+      {/* Admin & Compliance Officer Routes */}
+      <Route path="/admin/dashboard" element={<ProtectedRoute allowedRoles={['admin', 'compliance_officer']}><AdminDashboard /></ProtectedRoute>} />
+      <Route path="/admin/crop-loans" element={<ProtectedRoute allowedRoles={['admin', 'compliance_officer']}><AdminCropLoans /></ProtectedRoute>} />
       <Route path="/admin/users" element={<ProtectedRoute allowedRoles={['admin']}><AdminUsers /></ProtectedRoute>} />
       <Route path="/admin/societies" element={<ProtectedRoute allowedRoles={['admin']}><AdminSocieties /></ProtectedRoute>} />
       <Route path="/admin/documents" element={<ProtectedRoute allowedRoles={['admin']}><AdminDocuments /></ProtectedRoute>} />

@@ -60,10 +60,17 @@ export const StaffDashboard: React.FC = () => {
             record board resolutions, and prepare statutory audit returns.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => navigate('/staff/crop-loans')}
+            className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+          >
+            <FileCheck className="w-4 h-4" />
+            <span>Verify Crop Loans</span>
+          </button>
           <button
             onClick={() => navigate('/staff/documents')}
-            className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all"
+            className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center gap-1.5 border border-slate-700 transition-all"
           >
             <Upload className="w-4 h-4" />
             <span>Upload Document</span>

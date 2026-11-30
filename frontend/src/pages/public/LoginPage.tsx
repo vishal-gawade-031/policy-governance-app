@@ -76,7 +76,7 @@ export const LoginPage: React.FC = () => {
     if (success) {
       const user = JSON.parse(localStorage.getItem('user') || '{}');
       const target =
-        user.role === 'admin'
+        user.role === 'admin' || user.role === 'compliance_officer'
           ? '/admin/dashboard'
           : user.role === 'staff'
             ? '/staff/dashboard'

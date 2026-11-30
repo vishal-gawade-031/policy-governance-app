@@ -1,6 +1,7 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from typing import Optional, List, Any, Dict
 from datetime import datetime
+import re
 
 # --- Auth Schemas ---
 class LoginRequest(BaseModel):
@@ -293,3 +294,90 @@ class PolicyComparisonResponse(BaseModel):
     bye_law_version: str
     analyzed_provisions: int
     results: List[PolicyComparisonItem]
+
+
+# =====================================================================
+# CROP LOAN PROCESSING & DEMO BANKING SCHEMAS
+# =====================================================================
+
+class CropLoanApplicationCreate(BaseModel):
+    applicant_name: str = Field(..., min_length=2, max_length=255)
+    phone: Optional[str] = None
+    aadhaar_number: Optional[str] = None  # Masked before storage
+    society_id: Optional[str] = "SOC001"
+    district: str = Field(..., min_length=2, max_length=100)
+    taluk: str = Field(..., min_length=2, max_length=100)
+    village: str = Field(..., min_length=2, max_length=150)
+    survey_number: str = Field(..., min_length=1, max_length=100)
+    land_area_acres: float = Field(..., gt=0)
+    crop_type: str = Field(..., min_length=2, max_length=100)
+    season: str = "Kharif"
+    cultivated_area_acres: float = Field(..., gt=0)
+    irrigation_type: str = "Irrigated"
+    irrigation_source: Optional[str] = "Canal / Borewell"
+    existing_loan_amount: float = Field(default=0.0, ge=0.0)
+    existing_loan_institution: Optional[str] = None
+    requested_amount: float = Field(..., gt=0)
+    preferred_language: str = "en"
+
+    @field_validator("phone")
+    @classmethod
+    def validate_phone_10_digits(cls, v: Optional[str]) -> Optional[str]:
+        if v is None or str(v).strip() == "":
+            return None
+        cleaned = str(v).strip()
+        if not re.fullmatch(r"\d{10}", cleaned):
+            raise ValueError("Mobile number must be exactly 10 digits.")
+        return cleaned
+
+
+class OCRCorrectionRequest(BaseModel):
+    extracted_name: Optional[str] = None
+    extracted_survey_no: Optional[str] = None
+    extracted_land_area: Optional[float] = None
+    extracted_crop: Optional[str] = None
+    extracted_account_masked: Optional[str] = None
+    review_reason: Optional[str] = None
+
+
+class StaffReviewRequest(BaseModel):
+    status: str  # Under Verification, Documents Required, Field Verification Pending, Recommended for Approval, Rejected
+    field_verification_status: Optional[str] = None  # Pending, Verified, Issue Found
+    field_verification_notes: Optional[str] = None
+    staff_remarks: Optional[str] = None
+
+
+class ManagerDecisionRequest(BaseModel):
+    decision: str  # APPROVED, REJECTED
+    sanctioned_amount: float = Field(default=0.0, ge=0.0)
+    interest_rate: float = Field(default=12.0, ge=0.0, le=24.0)
+    repayment_period_months: int = Field(default=12, ge=1, le=120)
+    repayment_conditions: Optional[str] = "Repayment within 12 months post-harvest as per KCC norms."
+    approval_remarks: Optional[str] = None
+
+
+class ScaleOfFinanceCreate(BaseModel):
+    district: str = Field(..., min_length=2, max_length=100)
+    crop_type: str = Field(..., min_length=2, max_length=100)
+    season: str = "Kharif"
+    base_amount_per_acre: float = Field(..., gt=0)
+    irrigation_bonus_percent: float = Field(default=10.0, ge=0.0, le=100.0)
+    kcc_input_component_percent: float = Field(default=15.0, ge=0.0, le=100.0)
+    contingency_percent: float = Field(default=5.0, ge=0.0, le=50.0)
+    max_acreage_cap: float = Field(default=10.0, gt=0.0)
+    rule_version: str = "SOF-2026.1"
+    effective_from: str = "2026-01-01"
+    effective_to: Optional[str] = None
+    source_reference: str = "District Level Technical Committee (DLTC) Karnataka"
+    is_active: bool = True
+
+
+class DemoBankAccountCreate(BaseModel):
+    account_holder_name: Optional[str] = None
+    initial_demo_balance: float = Field(default=5000.0, ge=0.0, le=1000000.0)
+
+
+class LoanAssistantRequest(BaseModel):
+    question: str = Field(..., min_length=1)
+    language: str = "en"  # en, kn, auto
+    application_id: Optional[str] = None

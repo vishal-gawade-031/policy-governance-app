@@ -451,3 +451,309 @@ class ActivityLog(Base):
     timestamp = Column(DateTime, default=datetime.datetime.utcnow)
 
     user = relationship("User", back_populates="activity_logs")
+
+
+# =====================================================================
+# CROP LOAN PROCESSING, DOCUMENT VERIFICATION & DEMO BANKING MODELS
+# =====================================================================
+
+class LoanApplication(Base):
+    __tablename__ = "loan_applications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    application_id = Column(String(50), unique=True, index=True, nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    member_id = Column(String(50), ForeignKey("members.member_id"), nullable=True, index=True)
+    society_id = Column(String(50), ForeignKey("societies.society_id"), nullable=False, index=True)
+
+    # Personal & Location Details
+    applicant_name = Column(String(255), nullable=False)
+    phone = Column(String(30), nullable=True)
+    aadhaar_masked = Column(String(30), nullable=True)
+    district = Column(String(100), nullable=False, index=True)
+    taluk = Column(String(100), nullable=False)
+    village = Column(String(150), nullable=False)
+
+    # Land & Requested Credit
+    survey_number = Column(String(100), nullable=False)
+    land_area_acres = Column(Float, nullable=False, default=0.0)
+    existing_loan_amount = Column(Float, nullable=False, default=0.0)
+    existing_loan_institution = Column(String(200), nullable=True)
+    requested_amount = Column(Float, nullable=False, default=0.0)
+
+    # Calculated / Sanctioned / Disbursed Totals
+    indicative_eligible_amount = Column(Float, nullable=False, default=0.0)
+    recommended_amount = Column(Float, nullable=False, default=0.0)
+    sanctioned_amount = Column(Float, nullable=False, default=0.0)
+    disbursed_amount = Column(Float, nullable=False, default=0.0)
+    outstanding_balance = Column(Float, nullable=False, default=0.0)
+
+    # Workflow Status
+    status = Column(String(60), nullable=False, default="Submitted", index=True)
+    preferred_language = Column(String(30), default="en")
+
+    # Staff Verification
+    staff_remarks = Column(Text, nullable=True)
+    field_verification_status = Column(String(50), default="Pending")
+    field_verification_notes = Column(Text, nullable=True)
+    field_verified_by = Column(String(150), nullable=True)
+    field_verified_at = Column(DateTime, nullable=True)
+
+    submitted_at = Column(DateTime, default=datetime.datetime.utcnow, index=True)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
+
+    user = relationship("User")
+    member = relationship("Member")
+    society = relationship("Society")
+    crop_details = relationship("CropDetail", back_populates="loan_application", cascade="all, delete-orphan")
+    documents = relationship("LoanDocument", back_populates="loan_application", cascade="all, delete-orphan")
+    extraction_results = relationship("DocumentExtractionResult", back_populates="loan_application", cascade="all, delete-orphan")
+    verifications = relationship("DocumentVerification", back_populates="loan_application", cascade="all, delete-orphan")
+    assessments = relationship("LoanAssessment", back_populates="loan_application", cascade="all, delete-orphan")
+    approvals = relationship("LoanApproval", back_populates="loan_application", cascade="all, delete-orphan")
+    disbursement = relationship("LoanDisbursement", back_populates="loan_application", uselist=False, cascade="all, delete-orphan")
+    notifications = relationship("LoanNotification", back_populates="loan_application", cascade="all, delete-orphan")
+    audit_logs = relationship("LoanAuditLog", back_populates="loan_application", cascade="all, delete-orphan")
+
+
+class CropDetail(Base):
+    __tablename__ = "crop_details"
+
+    id = Column(Integer, primary_key=True, index=True)
+    loan_application_id = Column(Integer, ForeignKey("loan_applications.id"), nullable=False, index=True)
+    crop_type = Column(String(100), nullable=False, index=True)
+    season = Column(String(50), nullable=False, default="Kharif")
+    cultivated_area_acres = Column(Float, nullable=False, default=0.0)
+    irrigation_type = Column(String(80), nullable=False, default="Irrigated")
+    irrigation_source = Column(String(100), nullable=True)
+    expected_yield_note = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    loan_application = relationship("LoanApplication", back_populates="crop_details")
+
+
+class LoanDocument(Base):
+    __tablename__ = "loan_documents"
+
+    id = Column(Integer, primary_key=True, index=True)
+    loan_application_id = Column(Integer, ForeignKey("loan_applications.id"), nullable=False, index=True)
+    document_type = Column(String(80), nullable=False, index=True)  # aadhaar_card, rtc_pahani, mutation_document, bank_passbook, crop_details, other
+    file_name = Column(String(255), nullable=False)
+    stored_path = Column(String(500), nullable=False)
+    content_type = Column(String(100), nullable=True)
+    file_size_bytes = Column(Integer, default=0)
+    upload_status = Column(String(50), default="UPLOADED")
+    uploaded_by = Column(Integer, ForeignKey("users.id"), nullable=True)
+    uploaded_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    loan_application = relationship("LoanApplication", back_populates="documents")
+    extraction_results = relationship("DocumentExtractionResult", back_populates="loan_document", cascade="all, delete-orphan")
+
+
+class DocumentExtractionResult(Base):
+    __tablename__ = "document_extraction_results"
+
+    id = Column(Integer, primary_key=True, index=True)
+    loan_document_id = Column(Integer, ForeignKey("loan_documents.id"), nullable=False, index=True)
+    loan_application_id = Column(Integer, ForeignKey("loan_applications.id"), nullable=False, index=True)
+    ocr_engine = Column(String(80), default="pytesseract")
+    raw_text = Column(Text, nullable=True)
+    extracted_name = Column(String(255), nullable=True)
+    extracted_survey_no = Column(String(100), nullable=True)
+    extracted_land_area = Column(Float, nullable=True)
+    extracted_aadhaar_masked = Column(String(40), nullable=True)
+    extracted_account_masked = Column(String(40), nullable=True)
+    extracted_crop = Column(String(100), nullable=True)
+    extracted_json = Column(Text, nullable=True)
+    confidence_score = Column(Float, default=0.0)
+    needs_human_review = Column(Boolean, default=True)
+    review_reason = Column(Text, nullable=True)
+    manually_corrected = Column(Boolean, default=False)
+    corrected_by = Column(String(150), nullable=True)
+    corrected_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    loan_document = relationship("LoanDocument", back_populates="extraction_results")
+    loan_application = relationship("LoanApplication", back_populates="extraction_results")
+
+
+class DocumentVerification(Base):
+    __tablename__ = "document_verification"
+
+    id = Column(Integer, primary_key=True, index=True)
+    loan_application_id = Column(Integer, ForeignKey("loan_applications.id"), nullable=False, index=True)
+    overall_status = Column(String(60), nullable=False, default="NEEDS_HUMAN_REVIEW")  # VERIFIED, MISMATCH_DETECTED, MISSING_DOCUMENTS, NEEDS_HUMAN_REVIEW
+    missing_documents_json = Column(Text, nullable=True)
+    mismatches_json = Column(Text, nullable=True)
+    matched_fields_json = Column(Text, nullable=True)
+    verification_report_text = Column(Text, nullable=True)
+    confidence_score = Column(Float, default=0.0)
+    requires_human_review = Column(Boolean, default=True)
+    verified_by = Column(String(150), nullable=True)
+    verified_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    loan_application = relationship("LoanApplication", back_populates="verifications")
+
+
+class ScaleOfFinance(Base):
+    __tablename__ = "scale_of_finance"
+
+    id = Column(Integer, primary_key=True, index=True)
+    district = Column(String(100), nullable=False, index=True)
+    crop_type = Column(String(100), nullable=False, index=True)
+    season = Column(String(50), nullable=False, default="Kharif")
+    base_amount_per_acre = Column(Float, nullable=False)
+    irrigation_bonus_percent = Column(Float, nullable=False, default=10.0)
+    kcc_input_component_percent = Column(Float, nullable=False, default=15.0)
+    contingency_percent = Column(Float, nullable=False, default=5.0)
+    max_acreage_cap = Column(Float, nullable=False, default=10.0)
+    rule_version = Column(String(50), nullable=False, default="SOF-2026.1")
+    effective_from = Column(String(50), nullable=False)
+    effective_to = Column(String(50), nullable=True)
+    source_reference = Column(String(255), nullable=False, default="District Level Technical Committee (DLTC) Karnataka")
+    is_active = Column(Boolean, default=True, index=True)
+    created_by = Column(String(150), nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
+class LoanAssessment(Base):
+    __tablename__ = "loan_assessments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    loan_application_id = Column(Integer, ForeignKey("loan_applications.id"), nullable=False, index=True)
+    scale_of_finance_id = Column(Integer, ForeignKey("scale_of_finance.id"), nullable=True)
+    district = Column(String(100), nullable=False)
+    crop_type = Column(String(100), nullable=False)
+    cultivated_area_acres = Column(Float, nullable=False)
+    base_crop_finance = Column(Float, nullable=False, default=0.0)
+    irrigation_component = Column(Float, nullable=False, default=0.0)
+    kcc_additional_component = Column(Float, nullable=False, default=0.0)
+    existing_loan_deduction = Column(Float, nullable=False, default=0.0)
+    indicative_eligible_amount = Column(Float, nullable=False, default=0.0)
+    requested_amount = Column(Float, nullable=False, default=0.0)
+    recommended_assessment_amount = Column(Float, nullable=False, default=0.0)
+    rule_version = Column(String(50), nullable=True)
+    calculation_breakdown_json = Column(Text, nullable=True)
+    assessed_by = Column(String(150), nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    loan_application = relationship("LoanApplication", back_populates="assessments")
+    scale_of_finance = relationship("ScaleOfFinance")
+
+
+class LoanApproval(Base):
+    __tablename__ = "loan_approvals"
+
+    id = Column(Integer, primary_key=True, index=True)
+    loan_application_id = Column(Integer, ForeignKey("loan_applications.id"), nullable=False, index=True)
+    officer_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    officer_name = Column(String(255), nullable=False)
+    officer_role = Column(String(50), nullable=False)
+    decision = Column(String(30), nullable=False)  # APPROVED, REJECTED
+    recommended_amount = Column(Float, default=0.0)
+    sanctioned_amount = Column(Float, default=0.0)
+    interest_rate = Column(Float, default=12.0)
+    repayment_period_months = Column(Integer, default=12)
+    repayment_conditions = Column(Text, nullable=True)
+    approval_remarks = Column(Text, nullable=True)
+    sanction_letter_path = Column(String(500), nullable=True)
+    approved_at = Column(DateTime, default=datetime.datetime.utcnow, index=True)
+
+    loan_application = relationship("LoanApplication", back_populates="approvals")
+    officer = relationship("User")
+
+
+class DemoBankAccount(Base):
+    __tablename__ = "demo_bank_accounts"
+
+    id = Column(Integer, primary_key=True, index=True)
+    account_id = Column(String(50), unique=True, index=True, nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    member_id = Column(String(50), ForeignKey("members.member_id"), nullable=True)
+    account_holder_name = Column(String(255), nullable=False)
+    bank_name = Column(String(255), nullable=False, default="Karnataka Cooperative Demo Bank (SIMULATION)")
+    ifsc_code = Column(String(30), nullable=False, default="DEMO0001001")
+    account_number_masked = Column(String(40), nullable=False)
+    account_number_last4 = Column(String(10), nullable=False)
+    demo_balance = Column(Float, nullable=False, default=5000.0)
+    is_demo = Column(Boolean, nullable=False, default=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
+
+    user = relationship("User")
+    transactions = relationship("DemoTransaction", back_populates="demo_bank_account", cascade="all, delete-orphan")
+
+
+class LoanDisbursement(Base):
+    __tablename__ = "loan_disbursements"
+
+    id = Column(Integer, primary_key=True, index=True)
+    loan_application_id = Column(Integer, ForeignKey("loan_applications.id"), unique=True, nullable=False, index=True)
+    demo_bank_account_id = Column(Integer, ForeignKey("demo_bank_accounts.id"), nullable=False)
+    disbursement_ref = Column(String(80), unique=True, index=True, nullable=False)
+    sanctioned_amount = Column(Float, nullable=False)
+    disbursed_amount = Column(Float, nullable=False)
+    initiated_by = Column(Integer, ForeignKey("users.id"), nullable=False)
+    status = Column(String(30), nullable=False, default="DISBURSED")
+    is_simulated = Column(Boolean, nullable=False, default=True)
+    disbursed_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    loan_application = relationship("LoanApplication", back_populates="disbursement")
+    demo_bank_account = relationship("DemoBankAccount")
+
+
+class DemoTransaction(Base):
+    __tablename__ = "demo_transactions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    transaction_id = Column(String(80), unique=True, index=True, nullable=False)
+    demo_bank_account_id = Column(Integer, ForeignKey("demo_bank_accounts.id"), nullable=False, index=True)
+    loan_application_id = Column(Integer, ForeignKey("loan_applications.id"), nullable=True, index=True)
+    disbursement_id = Column(Integer, ForeignKey("loan_disbursements.id"), nullable=True)
+    transaction_type = Column(String(40), nullable=False, default="SIMULATED_CREDIT")
+    amount = Column(Float, nullable=False)
+    previous_balance = Column(Float, nullable=False)
+    new_balance = Column(Float, nullable=False)
+    description = Column(Text, nullable=False)
+    receipt_path = Column(String(500), nullable=True)
+    is_simulated = Column(Boolean, nullable=False, default=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow, index=True)
+
+    demo_bank_account = relationship("DemoBankAccount", back_populates="transactions")
+
+
+class LoanNotification(Base):
+    __tablename__ = "loan_notifications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    loan_application_id = Column(Integer, ForeignKey("loan_applications.id"), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    phone_masked = Column(String(40), nullable=True)
+    event_type = Column(String(60), nullable=False, index=True)
+    language = Column(String(20), nullable=False, default="both")
+    message_en = Column(Text, nullable=False)
+    message_kn = Column(Text, nullable=False)
+    delivery_mode = Column(String(40), nullable=False, default="SIMULATED_SMS")
+    delivery_status = Column(String(40), nullable=False, default="SENT_SIMULATED")
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+    loan_application = relationship("LoanApplication", back_populates="notifications")
+
+
+class LoanAuditLog(Base):
+    __tablename__ = "loan_audit_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    loan_application_id = Column(Integer, ForeignKey("loan_applications.id"), nullable=False, index=True)
+    actor_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    actor_email = Column(String(255), nullable=True)
+    actor_role = Column(String(50), nullable=True)
+    action = Column(String(100), nullable=False)
+    previous_status = Column(String(60), nullable=True)
+    new_status = Column(String(60), nullable=True)
+    details_json = Column(Text, nullable=True)
+    ip_address = Column(String(100), nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow, index=True)
+
+    loan_application = relationship("LoanApplication", back_populates="audit_logs")

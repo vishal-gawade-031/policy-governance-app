@@ -159,3 +159,90 @@ export interface LegalDocument {
   total_chunks: number;
   source_url?: string;
 }
+
+export interface CropLoanApplication {
+  id: number;
+  application_id: string;
+  user_id: number;
+  member_id?: string;
+  society_id: string;
+  applicant_name: string;
+  phone?: string;
+  aadhaar_masked?: string;
+  district: string;
+  taluk: string;
+  village: string;
+  survey_number: string;
+  land_area_acres: number;
+  existing_loan_amount: number;
+  existing_loan_institution?: string;
+  requested_amount: number;
+  indicative_eligible_amount: number;
+  recommended_amount: number;
+  sanctioned_amount: number;
+  disbursed_amount: number;
+  outstanding_balance: number;
+  status: string;
+  preferred_language: string;
+  field_verification_status: string;
+  field_verification_notes?: string;
+  field_verified_by?: string;
+  staff_remarks?: string;
+  crop_type: string;
+  season: string;
+  cultivated_area_acres: number;
+  irrigation_type: string;
+  documents_count: number;
+  verification_status: string;
+  requires_human_review: boolean;
+  approved_at?: string;
+  has_sanction_letter: boolean;
+  disbursement_ref?: string;
+  submitted_at?: string;
+  updated_at?: string;
+}
+
+export interface ScaleOfFinanceRule {
+  id: number;
+  district: string;
+  crop_type: string;
+  season: string;
+  base_amount_per_acre: number;
+  irrigation_bonus_percent: number;
+  kcc_input_component_percent: number;
+  contingency_percent: number;
+  max_acreage_cap: number;
+  rule_version: string;
+  effective_from: string;
+  effective_to?: string;
+  source_reference: string;
+  is_active: boolean;
+  created_by?: string;
+}
+
+export interface DemoTransactionItem {
+  transaction_id: string;
+  loan_application_id?: string;
+  transaction_type: string;
+  amount: number;
+  previous_balance: number;
+  new_balance: number;
+  description: string;
+  is_simulated: boolean;
+  has_receipt: boolean;
+  created_at?: string;
+}
+
+export interface DemoBankAccount {
+  module_label: string;
+  is_demo: boolean;
+  account_id: string;
+  user_id: number;
+  account_holder_name: string;
+  bank_name: string;
+  ifsc_code: string;
+  account_number_masked: string;
+  demo_balance: number;
+  created_at?: string;
+  transactions: DemoTransactionItem[];
+}

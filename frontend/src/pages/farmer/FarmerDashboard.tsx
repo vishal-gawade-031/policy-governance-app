@@ -51,6 +51,13 @@ export const FarmerDashboard: React.FC = () => {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button
+              onClick={() => navigate('/farmer/crop-loans')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-sm transition-all cursor-pointer"
+            >
+              <Sprout className="w-4 h-4" />
+              <span>Apply / Track Crop Loans</span>
+            </button>
+            <button
               onClick={() => navigate('/farmer/chatbot')}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-900 font-bold text-xs hover:bg-emerald-50 shadow-sm transition-all"
             >

@@ -17,7 +17,15 @@ from backend.app.models.models import (
     User, Society, Member, CropActivity, Loan, MembershipApplication,
     MemberDocument, LegalDocument, LegalChunk, Policy, ComplianceRequirement,
     ComplianceCheck, ComplianceIssue, Meeting, MeetingDocument, Resolution,
-    AuditRecord, AuditIssue, Complaint, Notification, Role
+    AuditRecord, AuditIssue, Complaint, Notification, Role,
+    LoanApplication, CropDetail, DocumentVerification, ScaleOfFinance,
+    LoanAssessment, LoanApproval, DemoBankAccount, LoanDisbursement,
+    DemoTransaction, LoanNotification, LoanAuditLog
+)
+from backend.app.services.loan_calculator import CropLoanCalculator
+from backend.app.services.pdf_service import (
+    generate_sanction_letter_pdf,
+    generate_demo_transaction_receipt_pdf,
 )
 from backend.app.auth.security import get_password_hash
 from backend.app.rag.pipeline import DocumentIngestionPipeline
@@ -499,6 +507,320 @@ def seed_knowledge_base(db):
     db.commit()
     logger.info(f"Knowledge Base indexed: {len(chunks)} chunks.")
 
+
+def seed_crop_loan_module(db):
+    logger.info("Seeding Scale of Finance Rules, Demo Bank Accounts & Sample Crop Loans...")
+
+    # 1. Scale of Finance Rules (Karnataka DLTC configurable benchmarks)
+    sof_rules = [
+        {"district": "Mandya", "crop_type": "Paddy", "season": "Kharif", "base": 24000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "Mandya", "crop_type": "Sugarcane", "season": "Kharif", "base": 42000.0, "irr": 12.0, "kcc": 15.0},
+        {"district": "Mandya", "crop_type": "Ragi", "season": "Kharif", "base": 16000.0, "irr": 8.0, "kcc": 15.0},
+        {"district": "Shivamogga", "crop_type": "Areca Nut", "season": "Annual", "base": 48000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "Shivamogga", "crop_type": "Paddy", "season": "Kharif", "base": 23000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "Shivamogga", "crop_type": "Coffee", "season": "Annual", "base": 45000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "Belagavi", "crop_type": "Sugarcane", "season": "Annual", "base": 44000.0, "irr": 12.0, "kcc": 15.0},
+        {"district": "Belagavi", "crop_type": "Cotton", "season": "Kharif", "base": 26000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "Belagavi", "crop_type": "Maize", "season": "Kharif", "base": 20000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "Mysuru", "crop_type": "Paddy", "season": "Kharif", "base": 24000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "Hassan", "crop_type": "Coffee", "season": "Annual", "base": 46000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "All Districts", "crop_type": "Paddy", "season": "Kharif", "base": 22000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "All Districts", "crop_type": "Sugarcane", "season": "Annual", "base": 40000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "All Districts", "crop_type": "Maize", "season": "Kharif", "base": 19000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "All Districts", "crop_type": "Ragi", "season": "Kharif", "base": 15000.0, "irr": 8.0, "kcc": 15.0},
+        {"district": "All Districts", "crop_type": "Cotton", "season": "Kharif", "base": 25000.0, "irr": 10.0, "kcc": 15.0},
+        {"district": "All Districts", "crop_type": "Others", "season": "Kharif", "base": 20000.0, "irr": 10.0, "kcc": 15.0},
+    ]
+
+    for item in sof_rules:
+        existing = (
+            db.query(ScaleOfFinance)
+            .filter(
+                ScaleOfFinance.district == item["district"],
+                ScaleOfFinance.crop_type == item["crop_type"],
+                ScaleOfFinance.season == item["season"],
+                ScaleOfFinance.rule_version == "SOF-2026.1",
+            )
+            .first()
+        )
+        if not existing:
+            db.add(
+                ScaleOfFinance(
+                    district=item["district"],
+                    crop_type=item["crop_type"],
+                    season=item["season"],
+                    base_amount_per_acre=item["base"],
+                    irrigation_bonus_percent=item["irr"],
+                    kcc_input_component_percent=item["kcc"],
+                    contingency_percent=5.0,
+                    max_acreage_cap=10.0,
+                    rule_version="SOF-2026.1",
+                    effective_from="2026-01-01",
+                    source_reference="Karnataka DLTC Official Rate Benchmark (Configured Demo)",
+                    is_active=True,
+                    created_by="State Cooperative Registrar (Admin)",
+                )
+            )
+    db.commit()
+
+    # 2. Secondary Demo Farmer & Demo Bank Accounts
+    farmer1 = db.query(User).filter(User.email == "farmer@example.com").first()
+    admin_user = db.query(User).filter(User.email == "admin@example.com").first()
+    staff_user = db.query(User).filter(User.email == "staff@example.com").first()
+
+    farmer2 = db.query(User).filter(User.email == "lakshmi.farmer@example.com").first()
+    if not farmer2:
+        farmer2 = User(
+            email="lakshmi.farmer@example.com",
+            hashed_password=DEMO_PASSWORD_HASH,
+            full_name="Lakshmi Narayana (Farmer)",
+            role=Role.FARMER,
+            society_id="SOC002",
+            is_active=True,
+        )
+        db.add(farmer2)
+        db.commit()
+        db.refresh(farmer2)
+
+    if farmer1:
+        acct1 = db.query(DemoBankAccount).filter(DemoBankAccount.user_id == farmer1.id).first()
+        if not acct1:
+            acct1 = DemoBankAccount(
+                account_id="DEMO-ACCT-1001",
+                user_id=farmer1.id,
+                member_id="F001",
+                account_holder_name=farmer1.full_name,
+                bank_name="Karnataka Cooperative Demo Bank (SIMULATION)",
+                ifsc_code="DEMO0001001",
+                account_number_masked="XXXXXX4821",
+                account_number_last4="4821",
+                demo_balance=5000.0,
+                is_demo=True,
+            )
+            db.add(acct1)
+            db.commit()
+
+    acct2 = db.query(DemoBankAccount).filter(DemoBankAccount.user_id == farmer2.id).first()
+    if not acct2:
+        acct2 = DemoBankAccount(
+            account_id="DEMO-ACCT-1002",
+            user_id=farmer2.id,
+            account_holder_name=farmer2.full_name,
+            bank_name="Karnataka Cooperative Demo Bank (SIMULATION)",
+            ifsc_code="DEMO0001002",
+            account_number_masked="XXXXXX7714",
+            account_number_last4="7714",
+            demo_balance=95000.0,
+            is_demo=True,
+        )
+        db.add(acct2)
+        db.commit()
+        db.refresh(acct2)
+
+    # 3. Sample Crop Loan Applications across lifecycle stages
+    if farmer1 and not db.query(LoanApplication).filter(LoanApplication.application_id == "CL-2026-DEMO01").first():
+        calc1 = CropLoanCalculator.calculate_eligibility(
+            db, district="Mandya", crop_type="Paddy", cultivated_area_acres=3.5,
+            irrigation_type="Irrigated", existing_loan_amount=10000.0, requested_amount=85000.0, season="Kharif"
+        )
+        app1 = LoanApplication(
+            application_id="CL-2026-DEMO01",
+            user_id=farmer1.id,
+            member_id="F001",
+            society_id="SOC001",
+            applicant_name="Anil Hegde",
+            phone="9845000001",
+            aadhaar_masked="XXXX-XXXX-4312",
+            district="Mandya",
+            taluk="Srirangapatna",
+            village="K.R. Sagara",
+            survey_number="142/2A",
+            land_area_acres=4.0,
+            existing_loan_amount=10000.0,
+            existing_loan_institution="Mandya DCC Bank",
+            requested_amount=85000.0,
+            indicative_eligible_amount=calc1["indicative_eligible_amount"],
+            recommended_amount=calc1["recommended_assessment_amount"],
+            sanctioned_amount=0.0,
+            disbursed_amount=0.0,
+            outstanding_balance=0.0,
+            status="Recommended for Approval",
+            preferred_language="en",
+            field_verification_status="Verified",
+            field_verification_notes="Standing paddy crop verified on Sy No 142/2A with canal irrigation.",
+            field_verified_by="Asha Hegde (Secretary)",
+            field_verified_at=datetime.datetime.utcnow(),
+            staff_remarks="Land & crop records verified by Secretary; recommended for Authorized Officer approval.",
+        )
+        db.add(app1)
+        db.flush()
+        db.add(CropDetail(
+            loan_application_id=app1.id, crop_type="Paddy", season="Kharif",
+            cultivated_area_acres=3.5, irrigation_type="Irrigated", irrigation_source="KRS Canal"
+        ))
+        db.add(LoanAssessment(
+            loan_application_id=app1.id, scale_of_finance_id=calc1["scale_of_finance_id"],
+            district="Mandya", crop_type="Paddy", cultivated_area_acres=3.5,
+            base_crop_finance=calc1["base_crop_finance"], irrigation_component=calc1["irrigation_component"],
+            kcc_additional_component=calc1["kcc_additional_component"],
+            existing_loan_deduction=calc1["existing_loan_deduction"],
+            indicative_eligible_amount=calc1["indicative_eligible_amount"],
+            requested_amount=85000.0, recommended_assessment_amount=calc1["recommended_assessment_amount"],
+            rule_version=calc1["rule_version"], calculation_breakdown_json=calc1["breakdown_json"],
+            assessed_by="Scale of Finance Engine (SOF-2026.1)",
+        ))
+        db.add(DocumentVerification(
+            loan_application_id=app1.id, overall_status="NEEDS_HUMAN_REVIEW",
+            missing_documents_json="[]", mismatches_json="[]", matched_fields_json="[]",
+            verification_report_text="Field verification completed by staff; ready for Authorized Officer sanction review.",
+            confidence_score=0.86, requires_human_review=False, verified_by="Asha Hegde (Secretary)",
+        ))
+        db.add(LoanNotification(
+            loan_application_id=app1.id, user_id=farmer1.id, phone_masked="98XXXX0001",
+            event_type="UNDER_VERIFICATION", language="both",
+            message_en="Update: Crop Loan Application CL-2026-DEMO01 is verified and Recommended for Approval.",
+            message_kn="ಮಾಹಿತಿ: ಬೆಳೆ ಸಾಲದ ಅರ್ಜಿ CL-2026-DEMO01 ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿದೆ ಮತ್ತು ಅನುಮೋದನೆಗೆ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ.",
+            delivery_mode="SIMULATED_SMS", delivery_status="SENT_SIMULATED",
+        ))
+        db.add(LoanAuditLog(
+            loan_application_id=app1.id, actor_id=staff_user.id if staff_user else None,
+            actor_email="staff@example.com", actor_role="staff",
+            action="STAFF_VERIFICATION_UPDATED", previous_status="Submitted",
+            new_status="Recommended for Approval", details_json='{"note":"Seeded demo application"}',
+        ))
+        db.commit()
+
+    if not db.query(LoanApplication).filter(LoanApplication.application_id == "CL-2026-DEMO02").first():
+        calc2 = CropLoanCalculator.calculate_eligibility(
+            db, district="Shivamogga", crop_type="Areca Nut", cultivated_area_acres=2.0,
+            irrigation_type="Irrigated", existing_loan_amount=0.0, requested_amount=90000.0, season="Annual"
+        )
+        app2 = LoanApplication(
+            application_id="CL-2026-DEMO02",
+            user_id=farmer2.id,
+            society_id="SOC002",
+            applicant_name="Lakshmi Narayana",
+            phone="9845112233",
+            aadhaar_masked="XXXX-XXXX-8821",
+            district="Shivamogga",
+            taluk="Thirthahalli",
+            village="Agumbe",
+            survey_number="88/1B",
+            land_area_acres=2.5,
+            existing_loan_amount=0.0,
+            requested_amount=90000.0,
+            indicative_eligible_amount=calc2["indicative_eligible_amount"],
+            recommended_amount=calc2["recommended_assessment_amount"],
+            sanctioned_amount=90000.0,
+            disbursed_amount=90000.0,
+            outstanding_balance=90000.0,
+            status="Disbursed",
+            preferred_language="kn",
+            field_verification_status="Verified",
+            field_verification_notes="Areca Nut plantation inspected and geo-verified.",
+            field_verified_by="Kumar Naik (Staff)",
+            staff_remarks="All documents verified.",
+        )
+        db.add(app2)
+        db.flush()
+        db.add(CropDetail(
+            loan_application_id=app2.id, crop_type="Areca Nut", season="Annual",
+            cultivated_area_acres=2.0, irrigation_type="Irrigated", irrigation_source="Drip Borewell"
+        ))
+        db.add(LoanAssessment(
+            loan_application_id=app2.id, scale_of_finance_id=calc2["scale_of_finance_id"],
+            district="Shivamogga", crop_type="Areca Nut", cultivated_area_acres=2.0,
+            base_crop_finance=calc2["base_crop_finance"], irrigation_component=calc2["irrigation_component"],
+            kcc_additional_component=calc2["kcc_additional_component"], existing_loan_deduction=0.0,
+            indicative_eligible_amount=calc2["indicative_eligible_amount"], requested_amount=90000.0,
+            recommended_assessment_amount=calc2["recommended_assessment_amount"],
+            rule_version=calc2["rule_version"], calculation_breakdown_json=calc2["breakdown_json"],
+            assessed_by="Scale of Finance Engine (SOF-2026.1)",
+        ))
+        approval2 = LoanApproval(
+            loan_application_id=app2.id,
+            officer_id=admin_user.id if admin_user else 1,
+            officer_name="State Cooperative Registrar (Admin)",
+            officer_role="admin",
+            decision="APPROVED",
+            recommended_amount=calc2["recommended_assessment_amount"],
+            sanctioned_amount=90000.0,
+            interest_rate=4.0,
+            repayment_period_months=12,
+            repayment_conditions="Repay within 12 months under KCC scheme.",
+            approval_remarks="Approved for Areca Nut seasonal maintenance.",
+        )
+        db.add(approval2)
+        db.flush()
+        approval2.sanction_letter_path = generate_sanction_letter_pdf(
+            app2, approval2, "Malnad Farmers Agricultural Credit Society", "Areca Nut", 2.0
+        )
+        disb2 = LoanDisbursement(
+            loan_application_id=app2.id, demo_bank_account_id=acct2.id,
+            disbursement_ref="SIM-DISB-DEMO02", sanctioned_amount=90000.0, disbursed_amount=90000.0,
+            initiated_by=staff_user.id if staff_user else 1, status="DISBURSED", is_simulated=True,
+        )
+        db.add(disb2)
+        db.flush()
+        txn2 = DemoTransaction(
+            transaction_id="SIM-TXN-DEMO02", demo_bank_account_id=acct2.id,
+            loan_application_id=app2.id, disbursement_id=disb2.id,
+            transaction_type="SIMULATED_LOAN_CREDIT", amount=90000.0,
+            previous_balance=5000.0, new_balance=95000.0,
+            description="SIMULATED Crop Loan Disbursement for CL-2026-DEMO02", is_simulated=True,
+        )
+        db.add(txn2)
+        db.flush()
+        txn2.receipt_path = generate_demo_transaction_receipt_pdf(txn2, acct2, app2)
+        db.commit()
+
+    if not db.query(LoanApplication).filter(LoanApplication.application_id == "CL-2026-DEMO03").first() and farmer1:
+        calc3 = CropLoanCalculator.calculate_eligibility(
+            db, district="Belagavi", crop_type="Cotton", cultivated_area_acres=3.0,
+            irrigation_type="Rainfed", existing_loan_amount=5000.0, requested_amount=75000.0, season="Kharif"
+        )
+        app3 = LoanApplication(
+            application_id="CL-2026-DEMO03",
+            user_id=farmer1.id,
+            member_id="F001",
+            society_id="SOC003",
+            applicant_name="Anil Hegde",
+            phone="9845000001",
+            aadhaar_masked="XXXX-XXXX-4312",
+            district="Belagavi",
+            taluk="Gokak",
+            village="Arabhavi",
+            survey_number="215/4",
+            land_area_acres=3.0,
+            existing_loan_amount=5000.0,
+            requested_amount=75000.0,
+            indicative_eligible_amount=calc3["indicative_eligible_amount"],
+            recommended_amount=calc3["recommended_assessment_amount"],
+            status="Documents Required",
+            preferred_language="en",
+            field_verification_status="Pending",
+            staff_remarks="Please upload RTC/Pahani and Bank Passbook copies.",
+        )
+        db.add(app3)
+        db.flush()
+        db.add(CropDetail(
+            loan_application_id=app3.id, crop_type="Cotton", season="Kharif",
+            cultivated_area_acres=3.0, irrigation_type="Rainfed", irrigation_source="Monsoon"
+        ))
+        db.add(LoanAssessment(
+            loan_application_id=app3.id, scale_of_finance_id=calc3["scale_of_finance_id"],
+            district="Belagavi", crop_type="Cotton", cultivated_area_acres=3.0,
+            base_crop_finance=calc3["base_crop_finance"], irrigation_component=calc3["irrigation_component"],
+            kcc_additional_component=calc3["kcc_additional_component"], existing_loan_deduction=5000.0,
+            indicative_eligible_amount=calc3["indicative_eligible_amount"], requested_amount=75000.0,
+            recommended_assessment_amount=calc3["recommended_assessment_amount"],
+            rule_version=calc3["rule_version"], calculation_breakdown_json=calc3["breakdown_json"],
+            assessed_by="Scale of Finance Engine (SOF-2026.1)",
+        ))
+        db.commit()
+
+    logger.info("Crop Loan & Demo Banking sample dataset seeded.")
+
 def main():
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
@@ -510,6 +832,7 @@ def main():
         seed_meetings_and_resolutions(db)
         seed_audits_complaints_notifications(db)
         seed_knowledge_base(db)
+        seed_crop_loan_module(db)
         logger.info("Demo dataset seeding completed successfully!")
     finally:
         db.close()

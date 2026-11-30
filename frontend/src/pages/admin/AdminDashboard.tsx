@@ -60,7 +60,14 @@ export const AdminDashboard: React.FC = () => {
             under Karnataka Co-operative Societies Act, 1959.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => navigate('/admin/crop-loans')}
+            className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+          >
+            <CheckSquare className="w-4 h-4" />
+            <span>Crop Loan Approvals & Analytics</span>
+          </button>
           <button
             onClick={() => navigate('/admin/knowledge-base')}
             className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all"

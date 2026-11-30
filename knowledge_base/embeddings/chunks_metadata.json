@@ -4056,8 +4056,20 @@
     "reviewer_status": "Verified"
   },
   {
-    "chunk_id": "SRC_CUSTOM_012_CH_0001",
-    "source_id": "SRC_CUSTOM_012",
+    "chunk_id": "SRC_CUSTOM_017_CH_0001",
+    "source_id": "SRC_CUSTOM_017",
+    "document_name": "Test Society Resolution",
+    "section_or_rule": "Page 1",
+    "page_number": 1,
+    "topic": "Meetings & Resolutions",
+    "text": "Notice of General Body Meeting and Resolution details.",
+    "source_url": "",
+    "version": "1.0",
+    "reviewer_status": "Verified"
+  },
+  {
+    "chunk_id": "SRC_CUSTOM_018_CH_0001",
+    "source_id": "SRC_CUSTOM_018",
     "document_name": "Test Society Resolution",
     "section_or_rule": "Page 1",
     "page_number": 1,
